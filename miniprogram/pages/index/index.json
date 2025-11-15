@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "胎教小程序",
+  "usingComponents": {},
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

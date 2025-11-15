@@ -1,0 +1,79 @@
+{
+	"mcpServers": {
+		"task-master-ai": {
+			"type": "stdio", 
+			"command": "npx",
+			"args": ["-y", "task-master-ai"],
+			"env": {
+				"ANTHROPIC_API_KEY": "YOUR_ANTHROPIC_API_KEY_HERE",
+				"PERPLEXITY_API_KEY": "YOUR_PERPLEXITY_API_KEY_HERE",
+				"OPENAI_API_KEY": "YOUR_OPENAI_KEY_HERE",
+				"GOOGLE_API_KEY": "YOUR_GOOGLE_KEY_HERE",
+				"XAI_API_KEY": "YOUR_XAI_KEY_HERE",
+				"OPENROUTER_API_KEY": "YOUR_OPENROUTER_KEY_HERE",
+				"MISTRAL_API_KEY": "YOUR_MISTRAL_KEY_HERE",
+				"AZURE_OPENAI_API_KEY": "YOUR_AZURE_KEY_HERE",
+				"OLLAMA_API_KEY": "YOUR_OLLAMA_API_KEY_HERE"
+			}
+		},
+		"serena": {
+			"command": "uvx",
+			"args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server"],
+			"env": {}
+		},
+		"filesystem": {
+			"command": "npx",
+			"args": ["-y", "@modelcontextprotocol/server-filesystem"],
+			"env": {}
+		},
+		"fetch": {
+			"command": "npx",
+			"args": ["-y", "@modelcontextprotocol/server-fetch"],
+			"env": {}
+		},
+		"git": {
+			"command": "npx",
+			"args": ["-y", "@modelcontextprotocol/server-git"],
+			"env": {}
+		},
+		"memory": {
+			"command": "npx",
+			"args": ["-y", "@modelcontextprotocol/server-memory"],
+			"env": {}
+		},
+		"context7": {
+			"command": "npx",
+			"args": ["-y", "@contextprotocol/context7"],
+			"env": {}
+		},
+		"sequential": {
+			"command": "npx", 
+			"args": ["-y", "@contextprotocol/sequential"],
+			"env": {}
+		},
+		"magic": {
+			"command": "npx",
+			"args": ["-y", "@contextprotocol/magic"],
+			"env": {}
+		},
+		"playwright": {
+			"command": "npx",
+			"args": ["-y", "@contextprotocol/playwright"],
+			"env": {}
+		},
+		"exa": {
+			"command": "uvx",
+			"args": ["mcp-server-exa"],
+			"env": {
+				"EXA_API_KEY": "YOUR_EXA_API_KEY_HERE"
+			}
+		},
+		"browserbase": {
+			"command": "npx",
+			"args": ["-y", "@browserbasehq/mcp-server-browserbase"],
+			"env": {
+				"BROWSERBASE_API_KEY": "YOUR_BROWSERBASE_API_KEY_HERE"
+			}
+		}
+	}
+}

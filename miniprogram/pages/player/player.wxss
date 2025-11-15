@@ -1,0 +1,138 @@
+/* 播放页样式 */
+
+/* 提示区域 */
+.tips-section {
+  background-color: rgba(108, 99, 255, 0.1);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin: var(--spacing-lg);
+}
+
+.tips-title {
+  font-size: var(--font-md);
+  font-weight: bold;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: var(--spacing-sm);
+}
+
+.tips-content {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: block;
+}
+
+/* 反馈模态框 */
+.feedback-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-container {
+  position: relative;
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  margin: 0 48rpx;
+  max-width: 600rpx;
+  width: 100%;
+  box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.modal-subtitle {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.modal-content {
+  margin-bottom: 32rpx;
+}
+
+.feedback-options {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.feedback-option {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  border: 2rpx solid #F0F0F0;
+  border-radius: 16rpx;
+  background-color: #FAFAFA;
+  transition: all 0.2s ease;
+}
+
+.feedback-option:active {
+  transform: scale(0.98);
+  background-color: rgba(108, 99, 255, 0.1);
+  border-color: var(--primary-color);
+}
+
+.option-icon {
+  font-size: 48rpx;
+  margin-right: 24rpx;
+}
+
+.option-content {
+  flex: 1;
+}
+
+.option-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.option-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  display: block;
+  line-height: 1.4;
+}
+
+.modal-footer {
+  text-align: center;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.feedback-tip {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}

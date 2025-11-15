@@ -1,0 +1,122 @@
+<!--
+音频播放器组件模板
+包含封面、控制按钮、进度条、时间显示等元素
+-->
+
+<view class="audio-player">
+  <!-- 错误状态 -->
+  <view wx:if="{{hasError}}" class="error-container">
+    <view class="error-icon">❌</view>
+    <view class="error-message">{{errorMessage}}</view>
+    <button class="retry-button" bindtap="onRetry">重试</button>
+  </view>
+
+  <!-- 正常播放器 -->
+  <view wx:else class="player-container">
+    <!-- 顶部音频信息 -->
+    <view class="audio-info">
+      <view class="audio-title">{{title}}</view>
+      <view class="audio-meta">
+        <text class="current-time">{{formatTime(currentTime)}}</text>
+        <text class="separator">/</text>
+        <text class="total-duration">{{formatTime(duration)}}</text>
+      </view>
+    </view>
+
+    <!-- 封面图片 -->
+    <view class="cover-container">
+      <image 
+        class="cover-image {{isPlaying ? 'rotating' : ''}}" 
+        src="{{coverUrl}}" 
+        mode="aspectFill"
+        lazy-load="{{true}}"
+      />
+      
+      <!-- 加载指示器 -->
+      <view wx:if="{{isLoading}}" class="loading-overlay">
+        <view class="loading-spinner"></view>
+        <view class="loading-text">加载中...</view>
+      </view>
+
+      <!-- 播放状态图标 -->
+      <view class="play-status-icon">
+        <view wx:if="{{isPlaying}}" class="audio-waves">
+          <view class="wave wave-1"></view>
+          <view class="wave wave-2"></view>
+          <view class="wave wave-3"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-section">
+      <view 
+        class="progress-container" 
+        bindtouchstart="onProgressTouchStart"
+        bindtouchmove="onProgressTouchMove" 
+        bindtouchend="onProgressTouchEnd"
+      >
+        <!-- 进度条背景 -->
+        <view class="progress-track"></view>
+        
+        <!-- 已播放进度 -->
+        <view 
+          class="progress-filled" 
+          style="width: {{progress}}%"
+        ></view>
+        
+        <!-- 拖拽圆点 -->
+        <view 
+          class="progress-thumb {{isDragging ? 'dragging' : ''}}" 
+          style="left: {{progress}}%"
+        ></view>
+      </view>
+    </view>
+
+    <!-- 控制按钮 -->
+    <view class="controls-section">
+      <!-- 主要控制按钮 -->
+      <view class="main-controls">
+        <!-- 上一曲 -->
+        <button class="control-button secondary" bindtap="onPrevious">
+          <view class="icon icon-previous"></view>
+        </button>
+
+        <!-- 后退15秒 -->
+        <button class="control-button secondary" bindtap="onSeekBackward">
+          <view class="icon icon-backward"></view>
+          <view class="button-label">-15s</view>
+        </button>
+
+        <!-- 播放/暂停 -->
+        <button class="control-button primary" bindtap="onPlayPause">
+          <view class="icon {{isPlaying ? 'icon-pause' : 'icon-play'}}"></view>
+        </button>
+
+        <!-- 前进15秒 -->
+        <button class="control-button secondary" bindtap="onSeekForward">
+          <view class="icon icon-forward"></view>
+          <view class="button-label">+15s</view>
+        </button>
+
+        <!-- 下一曲 -->
+        <button class="control-button secondary" bindtap="onNext">
+          <view class="icon icon-next"></view>
+        </button>
+      </view>
+
+      <!-- 辅助控制按钮 -->
+      <view class="auxiliary-controls">
+        <!-- 播放速率 -->
+        <button class="aux-button" bindtap="onTogglePlaybackRate">
+          <view class="speed-text">{{playbackRate}}x</view>
+        </button>
+
+        <!-- 收藏按钮 -->
+        <button class="aux-button" bindtap="onToggleFavorite">
+          <view class="icon {{isFavorite ? 'icon-favorite-filled' : 'icon-favorite-outline'}}"></view>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,118 @@
+### 胎教小程序后端 API 测试
+###
+### 使用 VS Code REST Client 插件测试
+### 或使用 curl 命令行测试
+
+@baseUrl = http://localhost:3000/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...  # 替换为实际token
+
+###############################################
+# 认证接口测试
+###############################################
+
+### 1. 微信登录
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "code": "测试code_from_wechat"
+}
+
+###
+
+### 2. 提取 Token（自动）
+@token = {{login.response.body.access_token}}
+
+###
+
+### 3. 刷新 Token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "token": "{{token}}"
+}
+
+###############################################
+# 用户接口测试
+###############################################
+
+### 1. 获取用户信息
+GET {{baseUrl}}/user/info
+Authorization: Bearer {{token}}
+
+###
+
+### 2. 更新用户信息
+PUT {{baseUrl}}/user/info
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nickname": "测试用户",
+  "language": "zh"
+}
+
+###
+
+### 3. 更新孕期信息
+PUT {{baseUrl}}/user/pregnancy
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "dueDate": "2025-08-15",
+  "mode": "dad"
+}
+
+###############################################
+# 错误场景测试
+###############################################
+
+### 1. 无效的登录 code
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "code": "invalid_code"
+}
+
+###
+
+### 2. 缺少必填字段
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+}
+
+###
+
+### 3. 无效的 Token
+GET {{baseUrl}}/user/info
+Authorization: Bearer invalid_token
+
+###
+
+### 4. 缺少 Authorization Header
+GET {{baseUrl}}/user/info
+
+###############################################
+# CURL 命令示例
+###############################################
+
+# 微信登录
+# curl -X POST http://localhost:3000/api/auth/login \
+#   -H "Content-Type: application/json" \
+#   -d '{"code": "your_wechat_code"}'
+
+# 获取用户信息
+# curl -X GET http://localhost:3000/api/user/info \
+#   -H "Authorization: Bearer your_token"
+
+# 更新孕期信息
+# curl -X PUT http://localhost:3000/api/user/pregnancy \
+#   -H "Authorization: Bearer your_token" \
+#   -H "Content-Type: application/json" \
+#   -d '{"dueDate": "2025-08-15", "mode": "dad"}'

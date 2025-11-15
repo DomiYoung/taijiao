@@ -1,0 +1,116 @@
+<!--我的页面-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view class="user-header">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickName || '点击登录'}}</text>
+        <text class="pregnancy-info">孕{{pregnancyWeek}}周{{pregnancyDay}}天 · {{modeText}}</text>
+      </view>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalDays}}</text>
+        <text class="stat-label">累计天数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalDuration}}</text>
+        <text class="stat-label">累计时长(分钟)</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.completionRate}}%</text>
+        <text class="stat-label">完成率</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onPregnancyInfoTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/pregnancy-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">孕期信息</text>
+        </view>
+        <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+
+      <view class="menu-item" bindtap="onModeTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/mode-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">胎教模式</text>
+        </view>
+        <view class="menu-right">
+          <text class="menu-value">{{modeText}}</text>
+          <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+        </view>
+      </view>
+
+      <view class="menu-item" bindtap="onBilingualTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/bilingual-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">双语设置</text>
+        </view>
+        <view class="menu-right">
+          <text class="menu-value">{{bilingualText}}</text>
+          <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onStatisticsTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/stats-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">统计报告</text>
+        </view>
+        <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+
+      <view class="menu-item" bindtap="onHistoryTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/history-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">播放历史</text>
+        </view>
+        <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+
+      <view class="menu-item" bindtap="onFavoritesTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/favorite-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">我的收藏</text>
+        </view>
+        <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+
+      <view class="menu-item" bindtap="onAchievementsTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/achievement-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">成就中心</text>
+        </view>
+        <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onReminderTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/reminder-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">提醒设置</text>
+        </view>
+        <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+
+      <view class="menu-item" bindtap="onAboutTap">
+        <view class="menu-left">
+          <image class="menu-icon" src="/assets/images/about-icon.png" mode="aspectFit"></image>
+          <text class="menu-title">关于我们</text>
+        </view>
+        <image class="arrow-icon" src="/assets/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+</view>

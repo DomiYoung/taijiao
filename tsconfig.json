@@ -1,0 +1,70 @@
+{
+  "compilerOptions": {
+    /* 基础选项 */
+    "target": "ES2020",
+    "module": "CommonJS",
+    "lib": ["ES2020"],
+    "outDir": "miniprogram",
+    "rootDir": "miniprogram",
+
+    /* 严格模式 */
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+
+    /* 额外检查 */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+
+    /* 模块解析 */
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["miniprogram/*"],
+      "@/components/*": ["miniprogram/components/*"],
+      "@/services/*": ["miniprogram/services/*"],
+      "@/utils/*": ["miniprogram/utils/*"],
+      "@/store/*": ["miniprogram/store/*"]
+    },
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+
+    /* 实验性特性 */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    /* 其他选项 */
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "removeComments": false,
+    "preserveConstEnums": true,
+    "sourceMap": true,
+    "declaration": false,
+
+    /* 微信小程序相关 */
+    "typeRoots": [
+      "./node_modules/@types",
+      "./typings"
+    ],
+    "types": [
+      "miniprogram-api-typings",
+      "wechat-miniprogram"
+    ]
+  },
+  "include": [
+    "miniprogram/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "miniprogram/**/*.d.ts"
+  ]
+}

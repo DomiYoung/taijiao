@@ -1,0 +1,52 @@
+<!--播放页-->
+<view class="container">
+  <!-- 音频播放器组件 -->
+  <audio-player
+    resourceId="{{currentResource.id}}"
+    title="{{currentResource.title}}"
+    coverUrl="{{currentResource.coverUrl}}"
+    audioUrl="{{currentResource.audioUrl}}"
+    autoPlay="{{false}}"
+    bind:previous="onAudioPrevious"
+    bind:next="onAudioNext"
+    bind:favorite="onAudioFavorite"
+    bind:completed="onAudioCompleted"
+  ></audio-player>
+
+  <!-- 操作提示 -->
+  <view class="tips-section">
+    <text class="tips-title">💡 胎教小贴士</text>
+    <text class="tips-content">{{tips}}</text>
+  </view>
+</view>
+
+<!-- 反馈模态框 -->
+<view class="feedback-modal" wx:if="{{showFeedbackModal}}">
+  <view class="modal-mask" bindtap="onCloseFeedbackModal"></view>
+  <view class="modal-container">
+    <view class="modal-header">
+      <text class="modal-title">播放完成</text>
+      <text class="modal-subtitle">请为这次胎教体验打分</text>
+    </view>
+    
+    <view class="modal-content">
+      <view class="feedback-options">
+        <view class="feedback-option" bindtap="onSubmitLike">
+          <view class="option-icon">❤️</view>
+          <text class="option-text">很喜欢</text>
+          <text class="option-desc">内容很棒，宝宝很喜欢</text>
+        </view>
+        
+        <view class="feedback-option" bindtap="onSubmitNormal">
+          <view class="option-icon">👌</view>
+          <text class="option-text">一般般</text>
+          <text class="option-desc">还可以，有改进空间</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <text class="feedback-tip">您的反馈有助于我们提供更好的胎教内容</text>
+    </view>
+  </view>
+</view>

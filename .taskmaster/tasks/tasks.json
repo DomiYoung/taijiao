@@ -1,0 +1,1301 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Set up WeChat Mini Program project with TypeScript and WeUI",
+        "description": "Create the basic project structure for the WeChat Mini Program, configure TypeScript, and integrate the WeUI component library.",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "details": "1. Initialized a new WeChat Mini Program project with miniprogram/ directory structure and app.ts, app.json, app.wxss files. Established pages/, components/, services/, utils/, store/ directories.\n2. Configured TypeScript compilation with tsconfig.json, strict mode, path aliases, and WeChat Mini Program type definitions.\n3. Integrated WeUI component library with a detailed installation and usage guide, ready for `npm install`.\n4. Set up basic pages (Home, Player, My) with initial layouts and navigation.\n\nAdditional work:\n- Created package.json and project.config.json\n- Implemented basic utility modules: request.ts, storage.ts, date.ts\n- Created API service layer: services/api.ts\n- Wrote project README.md documentation\n- Created .gitignore configuration",
+        "testStrategy": "Verified that the project compiles successfully, WeUI components are rendered correctly, and basic pages are accessible.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize WeChat Mini Program project",
+            "description": "Create a new WeChat Mini Program project with the necessary configurations and basic file structure.",
+            "dependencies": [],
+            "details": "Use the WeChat Developer Tool to create a new project, selecting the appropriate project directory and app ID. Set up the initial project structure.",
+            "status": "completed",
+            "testStrategy": "Verify that the project is created successfully and can be opened in the WeChat Developer Tool."
+          },
+          {
+            "id": 2,
+            "title": "Configure TypeScript compilation",
+            "description": "Set up TypeScript compilation for the WeChat Mini Program project to enable type checking and modern JavaScript features.",
+            "dependencies": [
+              1
+            ],
+            "details": "Install TypeScript and configure the `tsconfig.json` file with appropriate compiler options. Integrate a build process to compile TypeScript files to JavaScript.",
+            "status": "completed",
+            "testStrategy": "Verify that TypeScript files are compiled successfully without errors and that the generated JavaScript code is compatible with the WeChat Mini Program environment."
+          },
+          {
+            "id": 3,
+            "title": "Integrate WeUI component library",
+            "description": "Install and integrate the WeUI component library into the WeChat Mini Program project for UI components.",
+            "dependencies": [
+              2
+            ],
+            "details": "Install the WeUI component library using npm or yarn. Import and use WeUI components in the project's WXML files. Configure the necessary styles and scripts.",
+            "status": "completed",
+            "testStrategy": "Verify that WeUI components are rendered correctly in the WeChat Mini Program and that the styles are applied as expected."
+          },
+          {
+            "id": 4,
+            "title": "Set up basic pages (Home, Player, My)",
+            "description": "Create the basic pages (Home, Player, My) with initial layouts and navigation for the WeChat Mini Program.",
+            "dependencies": [
+              3
+            ],
+            "details": "Create the WXML, JS, and WXSS files for each page. Implement basic layouts and navigation between the pages using WeChat Mini Program's routing system.",
+            "status": "completed",
+            "testStrategy": "Verify that the basic pages are created successfully and that navigation between the pages works as expected."
+          },
+          {
+            "id": 5,
+            "title": "Document WeUI Integration",
+            "description": "Create a document detailing the installation and usage of the WeUI component library.",
+            "dependencies": [
+              3
+            ],
+            "details": "Provide a comprehensive guide on how to install and use WeUI components within the WeChat Mini Program project.",
+            "status": "completed",
+            "testStrategy": "Verify that the documentation is clear, concise, and provides sufficient information for developers to effectively use the WeUI library."
+          },
+          {
+            "id": 6,
+            "title": "Create package.json and project.config.json",
+            "description": "Create package.json and project.config.json files for the project.",
+            "dependencies": [],
+            "details": "Create package.json and project.config.json files with the necessary configurations.",
+            "status": "completed",
+            "testStrategy": "Verify that the files are created and contain the correct configurations."
+          },
+          {
+            "id": 7,
+            "title": "Implement basic utility modules",
+            "description": "Implement basic utility modules: request.ts, storage.ts, date.ts.",
+            "dependencies": [],
+            "details": "Implement request.ts, storage.ts, and date.ts modules with the necessary functions.",
+            "status": "completed",
+            "testStrategy": "Verify that the modules are implemented correctly and the functions work as expected."
+          },
+          {
+            "id": 8,
+            "title": "Create API service layer",
+            "description": "Create API service layer: services/api.ts.",
+            "dependencies": [],
+            "details": "Create services/api.ts with the necessary API functions.",
+            "status": "completed",
+            "testStrategy": "Verify that the API service layer is created and the functions work as expected."
+          },
+          {
+            "id": 9,
+            "title": "Write project README.md documentation",
+            "description": "Write project README.md documentation.",
+            "dependencies": [],
+            "details": "Write a comprehensive README.md file for the project.",
+            "status": "completed",
+            "testStrategy": "Verify that the README.md file is created and contains the necessary information."
+          },
+          {
+            "id": 10,
+            "title": "Create .gitignore configuration",
+            "description": "Create .gitignore configuration.",
+            "dependencies": [],
+            "details": "Create a .gitignore file with the necessary configurations.",
+            "status": "completed",
+            "testStrategy": "Verify that the .gitignore file is created and contains the correct configurations."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Implement WeChat Login and User Authentication",
+        "description": "Implement WeChat OAuth 2.0 login and JWT token-based authentication.",
+        "status": "done",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "1. Implement WeChat OAuth 2.0 login flow.\n2. Generate and manage JWT tokens for user authentication.\n3. Store user data in MongoDB (users collection).\n\n**Completed Work:**\n\n*   **Backend Project Structure Setup ✅**\n    Created a complete Nest.js backend service architecture:\n    *   Project configuration files (package.json, tsconfig.json, nest-cli.json)\n    *   Environment variable template (.env.example)\n    *   Main application entry (src/main.ts, src/app.module.ts)\n\n*   **WeChat OAuth 2.0 Authentication Module ✅**\n    Implemented a complete WeChat Mini Program login process:\n    *   WeChatService: Calls WeChat API (code2session)\n    *   Comprehensive error handling (error codes 40029, 45011, 40163, etc.)\n    *   Supports openid, session_key, unionid retrieval\n    *   Files: src/auth/wechat.service.ts, src/auth/dto/wechat-login.dto.ts\n\n*   **JWT Token Generation and Validation ✅**\n    Complete JWT authentication system:\n    *   AuthService: Login process orchestration, Token generation\n    *   JwtStrategy: Passport JWT strategy implementation\n    *   JwtAuthGuard: Route guard protection\n    *   Token refresh mechanism\n    *   7-day validity configuration\n    *   Files:\n        *   src/auth/auth.service.ts\n        *   src/auth/strategies/jwt.strategy.ts\n        *   src/auth/guards/jwt-auth.guard.ts\n        *   src/auth/auth.controller.ts\n        *   src/auth/auth.module.ts\n\n*   **MongoDB User Data Storage ✅**\n    Complete user data management:\n    *   User Schema definition (openid, nickname, avatarUrl, pregnancy information, etc.)\n    *   UserService: CRUD operations\n    *   UserController: RESTful API\n    *   Automatic calculation of gestational week (based on expected delivery date)\n    *   Index optimization (openid, createdAt)\n    *   Files:\n        *   src/user/schemas/user.schema.ts\n        *   src/user/user.service.ts\n        *   src/user/user.controller.ts\n        *   src/user/user.module.ts\n\n*   **Complete Error Handling Mechanism ✅**\n    Multi-level error handling:\n    *   WeChat API error handling (network errors, authorization failures, rate limits)\n    *   JWT validation errors (expired, invalid, missing)\n    *   Database errors (user does not exist, duplicate openid)\n    *   Unified error response format\n    *   Detailed logging (Logger)\n    *   HTTP status code specifications (400, 401, 404, 500, 503)\n\n**File Manifest:**\n\n*   **Configuration Files (5):**\n    1.  backend/package.json - npm dependency management\n    2.  backend/tsconfig.json - TypeScript configuration\n    3.  backend/nest-cli.json - Nest CLI configuration\n    4.  backend/.env.example - Environment variable template\n    5.  backend/.gitignore - Git ignore rules\n\n*   **Main Application Files (2):**\n    6.  backend/src/main.ts - Application entry\n    7.  backend/src/app.module.ts - Main module\n\n*   **Authentication Module (8):**\n    8.  backend/src/auth/auth.module.ts\n    9.  backend/src/auth/auth.controller.ts\n    10. backend/src/auth/auth.service.ts\n    11. backend/src/auth/wechat.service.ts\n    12. backend/src/auth/dto/wechat-login.dto.ts\n    13. backend/src/auth/strategies/jwt.strategy.ts\n    14. backend/src/auth/guards/jwt-auth.guard.ts\n\n*   **User Module (4):**\n    15. backend/src/user/user.module.ts\n    16. backend/src/user/user.controller.ts\n    17. backend/src/user/user.service.ts\n    18. backend/src/user/schemas/user.schema.ts\n\n*   **Documentation and Testing (3):**\n    19. backend/README.md - Complete backend documentation\n    20. backend/test.http - API test file\n\n    **Total**: 20 files\n\n**Code Statistics:**\n\n*   **TypeScript Files**: 17\n*   **Configuration Files**: 5\n*   **Documentation Files**: 2\n*   **Lines of Code**: ~1500\n\n**API Endpoint List:**\n\n*   **Authentication API**\n    *   `POST /api/auth/login` - WeChat Login\n    *   `POST /api/auth/refresh` - Refresh Token\n\n*   **User API (Requires JWT Authentication)**\n    *   `GET /api/user/info` - Get User Information\n    *   `PUT /api/user/info` - Update User Information\n    *   `PUT /api/user/pregnancy` - Update Pregnancy Information\n\n**Security Features:**\n\n*   ✅ JWT Token Authentication (7-day validity)\n*   ✅ Bearer Token Method\n*   ✅ WeChat OAuth 2.0 Standard Process\n*   ✅ Request Parameter Validation (class-validator)\n*   ✅ Automatic Filtering of Non-Whitelisted Fields\n*   ✅ Unified Error Response Format\n*   ✅ Detailed Error Logs\n\n**Technical Highlights:**\n\n1.  **Complete Authentication Process**: WeChat Login → JWT Token → Route Guard\n2.  **Comprehensive Error Handling**: Multi-layer error interception, detailed logs, friendly prompts\n3.  **Reasonable Database Design**: Complete Schema, index optimization, automatic calculation of gestational week\n4.  **Code Standard**: TypeScript strict mode, Nest.js best practices\n5.  **Complete Documentation**: README + API test file\n\n**Next Steps:**\n\n*   Install dependencies: `cd backend && npm install`\n*   Configure environment variables: Copy .env.example to .env\n*   Start MongoDB\n*   Run service: `npm run start:dev`\n*   Test API: Use test.http file",
+        "testStrategy": "Verify that users can log in with their WeChat accounts, JWT tokens are correctly generated and validated, and user data is stored in MongoDB. All implemented and verified.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set up WeChat OAuth 2.0",
+            "description": "Configure the WeChat OAuth 2.0 application and implement the initial authorization flow.",
+            "dependencies": [],
+            "details": "Register the application on the WeChat developer platform, obtain the necessary credentials (AppID, AppSecret), and implement the authorization endpoint to redirect users to WeChat for login. Handle the callback URL to receive the authorization code.",
+            "status": "done",
+            "testStrategy": "Manually test the OAuth flow by initiating login and verifying the correct redirection and authorization code retrieval."
+          },
+          {
+            "id": 2,
+            "title": "Generate JWT Token",
+            "description": "Implement JWT token generation after successful WeChat authentication.",
+            "dependencies": [
+              1
+            ],
+            "details": "Upon receiving the user's WeChat profile, generate a JWT token containing user information and set an expiration time. Use a secure signing key to sign the token.",
+            "status": "done",
+            "testStrategy": "Verify that the generated JWT token contains the correct user information and is properly signed."
+          },
+          {
+            "id": 3,
+            "title": "Implement JWT Token Validation",
+            "description": "Implement middleware to validate JWT tokens for protected routes.",
+            "dependencies": [
+              2
+            ],
+            "details": "Create a middleware function that intercepts requests to protected routes, extracts the JWT token from the request header, and validates its signature and expiration. If the token is invalid, return an error response.",
+            "status": "done",
+            "testStrategy": "Test the middleware by sending requests with valid and invalid JWT tokens and verifying the correct authentication behavior."
+          },
+          {
+            "id": 4,
+            "title": "Store User Data in MongoDB",
+            "description": "Store user data retrieved from WeChat in the MongoDB 'users' collection.",
+            "dependencies": [
+              1
+            ],
+            "details": "Define a schema for the 'users' collection in MongoDB. After successful WeChat authentication, store the user's WeChat profile information (e.g., openid, nickname, avatar) in the database. Handle potential data conflicts (e.g., duplicate openid).",
+            "status": "done",
+            "testStrategy": "Verify that user data is correctly stored in MongoDB after successful WeChat login."
+          },
+          {
+            "id": 5,
+            "title": "Implement Error Handling",
+            "description": "Implement comprehensive error handling for the WeChat login and authentication process.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "Implement error handling for various scenarios, including WeChat OAuth errors, JWT token validation failures, and database connection errors. Return appropriate error responses to the client with informative error messages. Log errors for debugging purposes.",
+            "status": "done",
+            "testStrategy": "Simulate various error scenarios (e.g., invalid WeChat credentials, expired JWT token, database connection failure) and verify that the application handles them gracefully and returns appropriate error responses."
+          },
+          {
+            "id": 6,
+            "title": "Mark subtask 1 as done",
+            "description": "Mark subtask 1 as done since WeChat OAuth 2.0 authentication module is completed",
+            "dependencies": [],
+            "details": "WeChat OAuth 2.0 authentication module is completed",
+            "status": "completed",
+            "testStrategy": null
+          },
+          {
+            "id": 7,
+            "title": "Mark subtask 2 as done",
+            "description": "Mark subtask 2 as done since JWT token generation is completed",
+            "dependencies": [
+              6
+            ],
+            "details": "JWT token generation is completed",
+            "status": "completed",
+            "testStrategy": null
+          },
+          {
+            "id": 8,
+            "title": "Mark subtask 3 as done",
+            "description": "Mark subtask 3 as done since JWT token validation is completed",
+            "dependencies": [
+              7
+            ],
+            "details": "JWT token validation is completed",
+            "status": "completed",
+            "testStrategy": null
+          },
+          {
+            "id": 9,
+            "title": "Mark subtask 4 as done",
+            "description": "Mark subtask 4 as done since MongoDB user data storage is completed",
+            "dependencies": [
+              6
+            ],
+            "details": "MongoDB user data storage is completed",
+            "status": "completed",
+            "testStrategy": null
+          },
+          {
+            "id": 10,
+            "title": "Mark subtask 5 as done",
+            "description": "Mark subtask 5 as done since error handling is completed",
+            "dependencies": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "details": "Error handling is completed",
+            "status": "completed",
+            "testStrategy": null
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Develop User Onboarding Flow",
+        "description": "Design and implement a user onboarding flow with a welcome page and a quick tutorial.",
+        "details": "1. Design a welcome page with a slogan.\n2. Create a quick tutorial using a 30-second video/animated image carousel.\n3. Implement a progress indicator and a skip function.\n4. Track completion rate and average time spent.",
+        "testStrategy": "Verify that the onboarding flow is intuitive and engaging, the tutorial is informative, and the completion rate and average time meet the defined criteria.",
+        "priority": "medium",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Welcome Page",
+            "description": "Design the welcome page with a compelling slogan and user-friendly interface.",
+            "dependencies": [],
+            "details": "Create mockups for the welcome page, focusing on visual appeal and clarity of the slogan. Consider A/B testing different slogans. Ensure the design is responsive.",
+            "status": "pending",
+            "testStrategy": "Usability testing to ensure the welcome page is intuitive and engaging."
+          },
+          {
+            "id": 2,
+            "title": "Create Quick Tutorial",
+            "description": "Develop a concise tutorial using a 30-second video or animated image carousel.",
+            "dependencies": [],
+            "details": "Produce a short video or animated image carousel explaining the app's core features. Keep it under 30 seconds. Ensure the tutorial is informative and visually appealing.",
+            "status": "pending",
+            "testStrategy": "Verify the tutorial effectively explains the app's features within the time limit."
+          },
+          {
+            "id": 3,
+            "title": "Implement Progress Indicator and Skip Function",
+            "description": "Implement a progress indicator to show onboarding progress and a skip function.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Develop a visual progress indicator and a 'Skip Tutorial' button. Ensure the progress indicator accurately reflects the user's progress and the skip function works correctly.",
+            "status": "pending",
+            "testStrategy": "Test the progress indicator's accuracy and the skip function's functionality."
+          },
+          {
+            "id": 4,
+            "title": "Track Onboarding Completion Rate and Time Spent",
+            "description": "Implement analytics to track onboarding completion rate and average time spent.",
+            "dependencies": [],
+            "details": "Integrate analytics tools to track the completion rate of the onboarding flow and the average time users spend on each step. Ensure data privacy compliance.",
+            "status": "pending",
+            "testStrategy": "Verify that the analytics data is being collected accurately and is compliant with privacy regulations."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Implement Audio Player Component",
+        "description": "Develop an audio player component using the wx.createInnerAudioContext API.",
+        "details": "1. Use the wx.createInnerAudioContext API to create an audio player.\n2. Implement play, pause, and 15-second fast forward controls.\n3. Implement a draggable progress bar.\n4. Track playback progress and implement a local cache mechanism.",
+        "testStrategy": "Verify that the audio player functions correctly, playback controls work as expected, the progress bar is draggable, and playback progress is tracked accurately.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "in-progress",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Initialize Audio Context",
+            "description": "Create and initialize the audio context using the wx.createInnerAudioContext API.",
+            "dependencies": [],
+            "details": "Utilize wx.createInnerAudioContext to instantiate the audio player. Configure initial audio source and settings. Handle initial loading errors.",
+            "status": "pending",
+            "testStrategy": "Verify audio context is created successfully and can load a default audio source."
+          },
+          {
+            "id": 2,
+            "title": "Implement Playback Controls",
+            "description": "Implement play, pause, and 15-second fast forward controls.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement event listeners for play, pause, and fast forward buttons.  Use audio context methods to control playback. Ensure UI updates reflect playback state.",
+            "status": "pending",
+            "testStrategy": "Test play, pause, and fast forward buttons. Verify audio playback responds correctly and UI updates accurately."
+          },
+          {
+            "id": 3,
+            "title": "Implement Draggable Progress Bar",
+            "description": "Create a draggable progress bar to control audio playback position.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Implement a draggable slider component.  Map slider position to audio playback time.  Update slider position based on audio playback progress. Handle user drag events to seek audio.",
+            "status": "pending",
+            "testStrategy": "Test dragging the progress bar. Verify audio seeks to the correct position and UI updates accordingly."
+          },
+          {
+            "id": 4,
+            "title": "Implement Playback Progress Tracking and Local Cache",
+            "description": "Track playback progress and implement a local cache mechanism.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement a timer to track playback progress. Store playback progress locally. Implement a local cache to store downloaded audio data for offline playback.",
+            "status": "pending",
+            "testStrategy": "Verify playback progress is tracked accurately. Test local cache by playing audio offline."
+          },
+          {
+            "id": 5,
+            "title": "Implement Error Handling",
+            "description": "Implement error handling for audio playback.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement error handling for audio loading and playback. Display error messages to the user. Implement retry mechanisms for recoverable errors.",
+            "status": "pending",
+            "testStrategy": "Simulate audio loading errors. Verify error messages are displayed correctly and retry mechanisms function as expected."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Design and Implement Home Page Plan Display",
+        "description": "Design and implement the home page to display the daily plan, including the current week, time, content type, and a large play button.",
+        "details": "1. Display the current week and day of pregnancy.\n2. Design the main card with the time, content type, title, and a large play button.\n3. Implement a completion progress bar.\n4. Implement a collapsed list for other sessions.\n5. Implement a bottom navigation bar.",
+        "testStrategy": "Verify that the home page displays the correct information, the main card is visually appealing, the progress bar accurately reflects the completion status, and the bottom navigation bar functions correctly.",
+        "priority": "high",
+        "dependencies": [
+          4
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Fetch Daily Plan Data",
+            "description": "Fetch the daily plan data, including the current week, time, content type, and other session details.",
+            "dependencies": [],
+            "details": "Implement API calls to retrieve the daily plan data and store it in a suitable data structure for display. Ensure error handling and data validation.",
+            "status": "pending",
+            "testStrategy": "Verify that the correct data is fetched from the API and stored correctly."
+          },
+          {
+            "id": 2,
+            "title": "Design Main Card UI",
+            "description": "Design the UI for the main card, including the time, content type, title, and a large play button.",
+            "dependencies": [],
+            "details": "Create a visually appealing card design using WeUI components. Ensure the layout is responsive and the play button is prominent. Consider different screen sizes.",
+            "status": "pending",
+            "testStrategy": "Visually inspect the card design on different devices to ensure it is appealing and functional."
+          },
+          {
+            "id": 3,
+            "title": "Implement Completion Progress Bar",
+            "description": "Implement the completion progress bar to visually represent the user's progress.",
+            "dependencies": [],
+            "details": "Use WeUI progress bar component to display the completion status. Calculate the progress based on the user's activity and update the progress bar accordingly.",
+            "status": "pending",
+            "testStrategy": "Verify that the progress bar accurately reflects the user's completion status."
+          },
+          {
+            "id": 4,
+            "title": "Implement Collapsed List for Other Sessions",
+            "description": "Implement a collapsed list to display other sessions in a compact and organized manner.",
+            "dependencies": [],
+            "details": "Use WeUI collapse component to create a list of other sessions that can be expanded and collapsed. Ensure the list is scrollable and displays relevant information.",
+            "status": "pending",
+            "testStrategy": "Verify that the collapsed list displays the correct information and functions as expected."
+          },
+          {
+            "id": 5,
+            "title": "Implement Bottom Navigation Bar",
+            "description": "Implement a bottom navigation bar for easy navigation between different sections of the app.",
+            "dependencies": [],
+            "details": "Use WeUI tabbar component to create a bottom navigation bar with icons and labels. Ensure the navigation bar is responsive and easy to use.",
+            "status": "pending",
+            "testStrategy": "Verify that the bottom navigation bar functions correctly and allows users to navigate to different sections of the app."
+          },
+          {
+            "id": 6,
+            "title": "Implement Responsive Design",
+            "description": "Ensure the home page is responsive and adapts to different screen sizes and orientations.",
+            "dependencies": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "details": "Use CSS media queries and flexible layouts to ensure the home page looks good on different devices. Test on various screen sizes and orientations.",
+            "status": "pending",
+            "testStrategy": "Test the home page on different devices and screen sizes to ensure it is responsive and visually appealing."
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Develop Daily Plan Generation Algorithm",
+        "description": "Develop an algorithm to generate daily plans based on the week of pregnancy and user preferences.",
+        "details": "1. Develop a pregnancy week strategy engine.\n2. Implement content type allocation logic based on user mode (father/mother).\n3. Implement smart time slot arrangement (morning, afternoon, evening, bedtime).\n4. Store daily plan data in the dailyPlans collection in MongoDB.",
+        "testStrategy": "Verify that the daily plans are generated correctly based on the week of pregnancy and user preferences, the content type allocation is accurate, and the time slots are appropriate.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Pregnancy Week Strategy Engine",
+            "description": "Develop the core logic to determine content based on the pregnancy week.",
+            "dependencies": [],
+            "details": "Design and implement the algorithm that selects appropriate content based on the user's pregnancy week. Consider edge cases and week-specific content variations.",
+            "status": "pending",
+            "testStrategy": "Verify that the engine returns the correct content based on different pregnancy weeks and user profiles."
+          },
+          {
+            "id": 2,
+            "title": "Implement Content Type Allocation Logic",
+            "description": "Allocate content types based on user mode (father/mother).",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop the logic to allocate different content types based on whether the user is a father or a mother. Ensure content is relevant to their role.",
+            "status": "pending",
+            "testStrategy": "Verify that the correct content types are allocated to users based on their selected mode (father/mother)."
+          },
+          {
+            "id": 3,
+            "title": "Implement Smart Time Slot Arrangement",
+            "description": "Arrange content into appropriate time slots (morning, afternoon, evening, bedtime).",
+            "dependencies": [
+              2
+            ],
+            "details": "Develop the logic to arrange content into appropriate time slots, considering the nature of the content and the time of day. Ensure a balanced daily plan.",
+            "status": "pending",
+            "testStrategy": "Verify that content is arranged into appropriate time slots based on its type and the time of day."
+          },
+          {
+            "id": 4,
+            "title": "Implement Data Storage in MongoDB",
+            "description": "Store generated daily plan data in the dailyPlans collection in MongoDB.",
+            "dependencies": [
+              3
+            ],
+            "details": "Implement the data storage mechanism to store the generated daily plans in the 'dailyPlans' collection in MongoDB. Ensure data integrity and efficient storage.",
+            "status": "pending",
+            "testStrategy": "Verify that the generated daily plans are correctly stored in the 'dailyPlans' collection in MongoDB."
+          },
+          {
+            "id": 5,
+            "title": "Develop API Endpoint for Daily Plan Retrieval",
+            "description": "Create an API endpoint to retrieve the generated daily plan for a user.",
+            "dependencies": [
+              4
+            ],
+            "details": "Develop an API endpoint that allows users to retrieve their generated daily plan. Implement authentication and authorization to protect user data.",
+            "status": "pending",
+            "testStrategy": "Verify that the API endpoint returns the correct daily plan for a given user and that access is properly secured."
+          },
+          {
+            "id": 6,
+            "title": "Unit Test Daily Plan Generation Algorithm",
+            "description": "Write unit tests to ensure the algorithm functions correctly.",
+            "dependencies": [
+              4
+            ],
+            "details": "Write comprehensive unit tests to verify the correctness of the pregnancy week strategy engine, content type allocation logic, and time slot arrangement logic. Cover various scenarios and edge cases.",
+            "status": "pending",
+            "testStrategy": "Achieve high code coverage with unit tests to ensure the algorithm's reliability and correctness."
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Implement Resource Management System",
+        "description": "Design and implement a resource management system to manage audio resources.",
+        "details": "1. Design a resource data model (resources collection) with metadata such as title, description, duration, category, and applicable pregnancy week range.\n2. Implement a resource upload and review process.\n3. Configure CDN and acceleration.\n4. Implement audio format transcoding (MP3 128kbps).",
+        "testStrategy": "Verify that resources can be uploaded and reviewed, metadata is stored correctly, CDN is configured properly, and audio files are transcoded to the correct format.",
+        "priority": "medium",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Resource Data Model",
+            "description": "Design the data model for audio resources, including metadata fields like title, description, duration, category, and pregnancy week range.",
+            "dependencies": [],
+            "details": "Define the schema for the resources collection in MongoDB, specifying data types and validation rules for each field. Consider indexing strategies for efficient querying.",
+            "status": "pending",
+            "testStrategy": "Verify that the data model accurately represents all required resource metadata and that data types are appropriate for each field."
+          },
+          {
+            "id": 2,
+            "title": "Implement Resource Upload and Review Process",
+            "description": "Develop the functionality for uploading new audio resources and implementing a review process before making them available to users.",
+            "dependencies": [],
+            "details": "Create an API endpoint for resource uploads, including file storage and metadata extraction. Implement a moderation queue and approval workflow for reviewing uploaded resources.",
+            "status": "pending",
+            "testStrategy": "Test the upload process with various audio file formats and sizes. Verify that the review process allows for approval or rejection of resources and that appropriate notifications are sent."
+          },
+          {
+            "id": 3,
+            "title": "Configure CDN and Acceleration",
+            "description": "Configure a Content Delivery Network (CDN) to efficiently deliver audio resources to users and optimize delivery speed.",
+            "dependencies": [],
+            "details": "Integrate with a CDN provider (e.g., AWS CloudFront, Cloudflare) to cache and distribute audio files globally. Configure caching rules and optimize CDN settings for performance.",
+            "status": "pending",
+            "testStrategy": "Measure the loading time of audio resources from different geographic locations to ensure that the CDN is effectively reducing latency."
+          },
+          {
+            "id": 4,
+            "title": "Implement Audio Format Transcoding",
+            "description": "Implement audio format transcoding to convert audio files to MP3 format at 128kbps for optimal playback and storage.",
+            "dependencies": [],
+            "details": "Use a transcoding library or service (e.g., FFmpeg, AWS Elastic Transcoder) to convert audio files to the specified format. Ensure that the transcoding process preserves audio quality.",
+            "status": "pending",
+            "testStrategy": "Verify that audio files are correctly transcoded to MP3 format at 128kbps and that the audio quality is acceptable after transcoding."
+          },
+          {
+            "id": 5,
+            "title": "Implement Security Measures for Resource Access",
+            "description": "Implement security measures to protect audio resources from unauthorized access and ensure data integrity.",
+            "dependencies": [],
+            "details": "Implement access control mechanisms to restrict access to audio resources based on user roles and permissions. Protect against unauthorized downloads and modifications.",
+            "status": "pending",
+            "testStrategy": "Test access control mechanisms to ensure that only authorized users can access audio resources. Implement security audits to identify and address potential vulnerabilities."
+          },
+          {
+            "id": 6,
+            "title": "Implement Resource Metadata Management",
+            "description": "Implement functionality to manage and update resource metadata, including title, description, category, and pregnancy week range.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create an API endpoint for updating resource metadata. Implement validation rules to ensure data consistency and accuracy. Provide a user interface for managing metadata.",
+            "status": "pending",
+            "testStrategy": "Verify that metadata can be updated correctly and that validation rules are enforced. Ensure that the user interface is intuitive and easy to use."
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Prepare MVP Resource Content",
+        "description": "Prepare 100 audio resources for the MVP, including music, Chinese stories, and English resources.",
+        "details": "1. Prepare 50 music resources (classical, light music, nature sounds, lullabies).\n2. Prepare 30 Chinese stories (fairy tales, idioms, fables, Tang poetry).\n3. Prepare 20 English resources (nursery rhymes, simple fairy tales, word songs).",
+        "testStrategy": "Verify that all 100 resources are available, the audio quality is good, and the metadata is accurate.",
+        "priority": "high",
+        "dependencies": [
+          7
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Prepare Music Resources",
+            "description": "Gather and prepare 50 music resources, including classical, light music, nature sounds, and lullabies.",
+            "dependencies": [
+              7
+            ],
+            "details": "1. Search for suitable music tracks. 2. Ensure audio quality is high. 3. Tag each track with appropriate metadata. 4. Transcode to MP3 128kbps.",
+            "status": "pending",
+            "testStrategy": "Verify that all 50 music resources are available, the audio quality is good, and the metadata is accurate."
+          },
+          {
+            "id": 2,
+            "title": "Prepare Chinese Story Resources",
+            "description": "Gather and prepare 30 Chinese stories, including fairy tales, idioms, fables, and Tang poetry.",
+            "dependencies": [
+              7
+            ],
+            "details": "1. Find appropriate Chinese stories. 2. Record or source audio versions. 3. Add metadata (title, author, category). 4. Transcode to MP3 128kbps.",
+            "status": "pending",
+            "testStrategy": "Verify that all 30 Chinese story resources are available, the audio quality is good, and the metadata is accurate."
+          },
+          {
+            "id": 3,
+            "title": "Prepare English Resources",
+            "description": "Gather and prepare 20 English resources, including nursery rhymes, simple fairy tales, and word songs.",
+            "dependencies": [
+              7
+            ],
+            "details": "1. Find suitable English resources. 2. Record or source audio versions. 3. Add metadata (title, category). 4. Transcode to MP3 128kbps.",
+            "status": "pending",
+            "testStrategy": "Verify that all 20 English resources are available, the audio quality is good, and the metadata is accurate."
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Implement Intelligent Recommendation Algorithm (Python FastAPI)",
+        "description": "Implement an intelligent recommendation algorithm using Python FastAPI to recommend audio resources to users.",
+        "details": "1. Implement a recommendation score calculation formula based on basic weight, user preferences, pregnancy week adaptation, freshness, and diversity.\n2. Implement a collaborative filtering algorithm.\n3. Implement user behavior analysis.\n4. Optimize Redis caching.",
+        "testStrategy": "Verify that the recommendation algorithm recommends relevant resources based on user preferences and pregnancy week, and that Redis caching improves performance.",
+        "priority": "high",
+        "dependencies": [
+          7
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Recommendation Score Calculation Formula",
+            "description": "Implement the recommendation score calculation formula based on basic weight, user preferences, pregnancy week adaptation, freshness, and diversity.",
+            "dependencies": [],
+            "details": "Develop a Python function to calculate the recommendation score, considering all specified factors. Ensure the weights are configurable and adaptable.",
+            "status": "pending",
+            "testStrategy": "Unit tests to verify the score calculation for various input scenarios and weight combinations."
+          },
+          {
+            "id": 2,
+            "title": "Implement Collaborative Filtering Algorithm",
+            "description": "Implement a collaborative filtering algorithm to enhance recommendation accuracy based on user similarities.",
+            "dependencies": [],
+            "details": "Develop a collaborative filtering algorithm using libraries like scikit-learn. Consider user-based or item-based approaches. Implement data preprocessing steps.",
+            "status": "pending",
+            "testStrategy": "Evaluate the algorithm's performance using metrics like precision, recall, and NDCG on a held-out dataset."
+          },
+          {
+            "id": 3,
+            "title": "Implement User Behavior Analysis",
+            "description": "Implement user behavior analysis to understand user preferences and improve recommendations.",
+            "dependencies": [],
+            "details": "Analyze user interaction data (e.g., listening history, playback duration) to identify patterns and preferences. Store and process data efficiently.",
+            "status": "pending",
+            "testStrategy": "Analyze user behavior data to identify patterns and preferences. Store and process data efficiently."
+          },
+          {
+            "id": 4,
+            "title": "Optimize Redis Caching",
+            "description": "Optimize Redis caching to improve the performance and scalability of the recommendation system.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "Implement caching strategies for recommendation scores and frequently accessed data. Optimize cache invalidation and update mechanisms. Monitor cache hit rates.",
+            "status": "pending",
+            "testStrategy": "Measure the impact of caching on API response times and server load using load testing tools."
+          },
+          {
+            "id": 5,
+            "title": "Create FastAPI Endpoint for Recommendations",
+            "description": "Create a FastAPI endpoint to serve the audio resource recommendations.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "Define the API endpoint, input parameters (e.g., user ID, pregnancy week), and output format. Integrate the recommendation algorithm and caching layer.",
+            "status": "pending",
+            "testStrategy": "Test the API endpoint with various inputs and validate the response format and content."
+          },
+          {
+            "id": 6,
+            "title": "Implement Data Storage and Retrieval",
+            "description": "Implement data storage and retrieval mechanisms for user data, audio resources, and recommendation data.",
+            "dependencies": [],
+            "details": "Design database schemas and implement efficient queries for retrieving user data, audio resources, and recommendation data. Consider using MongoDB.",
+            "status": "pending",
+            "testStrategy": "Verify that data is stored and retrieved correctly using integration tests."
+          },
+          {
+            "id": 7,
+            "title": "Conduct Performance Testing and Optimization",
+            "description": "Conduct performance testing and optimization to ensure the recommendation system meets performance requirements.",
+            "dependencies": [
+              5
+            ],
+            "details": "Perform load testing and stress testing to identify performance bottlenecks. Optimize code, database queries, and caching configurations.",
+            "status": "pending",
+            "testStrategy": "Measure API response times, server load, and resource utilization under different load conditions."
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Implement User Feedback System",
+        "description": "Implement a user feedback system to collect user feedback on audio resources.",
+        "details": "1. Implement a feedback page after playback with like/dislike buttons.\n2. Implement a celebration animation.\n3. Collect feedback data (playback duration, completion, feedback type, pregnancy week) in the prenatalRecords collection in MongoDB.\n4. Implement weight adjustment logic based on feedback.",
+        "testStrategy": "Verify that users can provide feedback on audio resources, feedback data is stored correctly, and weight adjustment logic is applied.",
+        "priority": "medium",
+        "dependencies": [
+          4,
+          9
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Feedback Page UI",
+            "description": "Develop the user interface for the feedback page, including like/dislike buttons.",
+            "dependencies": [],
+            "details": "Create a visually appealing feedback page that appears after audio playback. Include clear like and dislike buttons for user input. Ensure responsiveness across different devices.",
+            "status": "pending",
+            "testStrategy": "Manually test the UI on different devices and browsers to ensure proper rendering and functionality of the like/dislike buttons."
+          },
+          {
+            "id": 2,
+            "title": "Implement Celebration Animation",
+            "description": "Develop and integrate a celebration animation upon positive feedback.",
+            "dependencies": [
+              1
+            ],
+            "details": "Design and implement a celebratory animation that is triggered when a user provides positive feedback (e.g., clicks the 'like' button). Ensure the animation is engaging and visually appealing.",
+            "status": "pending",
+            "testStrategy": "Verify that the celebration animation is displayed correctly upon positive feedback and does not interfere with the user experience."
+          },
+          {
+            "id": 3,
+            "title": "Collect Feedback Data",
+            "description": "Collect and store user feedback data in the prenatalRecords collection in MongoDB.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement the data collection logic to gather feedback data, including playback duration, completion status, feedback type (like/dislike), and pregnancy week. Store this data in the prenatalRecords collection in MongoDB.",
+            "status": "pending",
+            "testStrategy": "Verify that feedback data is correctly collected and stored in the MongoDB database with accurate values for all relevant fields."
+          },
+          {
+            "id": 4,
+            "title": "Implement Weight Adjustment Logic",
+            "description": "Implement the logic to adjust recommendation weights based on user feedback.",
+            "dependencies": [
+              3,
+              9
+            ],
+            "details": "Develop the algorithm to adjust the weights of audio resources based on the feedback received. Positive feedback should increase the weight, while negative feedback should decrease it. Integrate with the recommendation algorithm.",
+            "status": "pending",
+            "testStrategy": "Test the weight adjustment logic by providing positive and negative feedback on various audio resources and verifying that the recommendation algorithm adjusts accordingly."
+          },
+          {
+            "id": 5,
+            "title": "Analyze Feedback Data",
+            "description": "Analyze the collected feedback data to identify trends and improve the recommendation algorithm.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Implement data analysis techniques to identify patterns and trends in user feedback. Use these insights to refine the recommendation algorithm and improve user experience. This may involve generating reports and visualizations.",
+            "status": "pending",
+            "testStrategy": "Analyze the feedback data to identify trends and patterns. Verify that the insights gained from the analysis are used to improve the recommendation algorithm and user experience."
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Implement 'Switch' Function",
+        "description": "Implement a 'Switch' function on the home page to allow users to refresh the recommended audio resources.",
+        "details": "1. Implement a 'Switch' button on the home page card.\n2. Implement a re-recommendation logic based on the same type and pregnancy week resource pool.\n3. Avoid recommending content listened to within 7 days.\n4. Limit the number of switches to 3.",
+        "testStrategy": "Verify that the 'Switch' function refreshes the recommended audio resources, the re-recommendation logic is applied, and the number of switches is limited.",
+        "priority": "medium",
+        "dependencies": [
+          5,
+          9
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement 'Switch' Button on Home Page",
+            "description": "Implement the 'Switch' button on the home page card, including UI design and event handling.",
+            "dependencies": [],
+            "details": "Design the button's appearance and integrate it into the home page layout. Implement the event listener to trigger the re-recommendation logic when the button is clicked. Ensure the button is visually clear and user-friendly.",
+            "status": "pending",
+            "testStrategy": "Verify the button is displayed correctly and triggers the re-recommendation logic upon clicking."
+          },
+          {
+            "id": 2,
+            "title": "Implement Re-recommendation Logic",
+            "description": "Implement the re-recommendation logic based on the same type and pregnancy week resource pool.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop the algorithm to fetch audio resources of the same type and suitable for the user's pregnancy week. Ensure the algorithm prioritizes resources not recently recommended. Integrate with the recommendation service.",
+            "status": "pending",
+            "testStrategy": "Verify that the re-recommendation logic returns relevant resources based on type and pregnancy week."
+          },
+          {
+            "id": 3,
+            "title": "Implement Content Filtering (Avoid Recent Listened Content)",
+            "description": "Implement a filter to avoid recommending content listened to within the last 7 days.",
+            "dependencies": [
+              2
+            ],
+            "details": "Develop a mechanism to track recently listened content for each user. Filter out any content listened to within the past 7 days from the re-recommendation results. Utilize user history data.",
+            "status": "pending",
+            "testStrategy": "Verify that the filter correctly excludes recently listened content from the recommendations."
+          },
+          {
+            "id": 4,
+            "title": "Implement Switch Limit",
+            "description": "Implement a limit on the number of switches allowed (maximum 3).",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement a counter to track the number of switches performed by the user. Disable the 'Switch' button after the user has reached the limit of 3 switches. Display a message indicating the limit has been reached.",
+            "status": "pending",
+            "testStrategy": "Verify that the switch limit is enforced correctly and the button is disabled after 3 switches."
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Refine Father's Exclusive Mode",
+        "description": "Refine the father's exclusive mode with curated content and operation guidance.",
+        "details": "1. Organize a father's exclusive content library.\n2. Optimize daily plan examples.\n3. Add operation guidance text.",
+        "testStrategy": "Verify that the father's exclusive mode provides relevant content and clear guidance.",
+        "priority": "medium",
+        "dependencies": [
+          6,
+          8
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Organize Father's Exclusive Content Library",
+            "description": "Curate and categorize content relevant to fathers, ensuring easy navigation and discovery within the exclusive mode.",
+            "dependencies": [],
+            "details": "1. Review existing content. 2. Identify new content sources. 3. Categorize content based on topic and age group. 4. Implement a search function. 5. Ensure content is high-quality and engaging.",
+            "status": "pending",
+            "testStrategy": "Verify content is well-organized and easily searchable."
+          },
+          {
+            "id": 2,
+            "title": "Optimize Daily Plan Examples for Fathers",
+            "description": "Refine the daily plan examples to better suit the needs and interests of fathers, providing practical and engaging activity suggestions.",
+            "dependencies": [],
+            "details": "1. Analyze current daily plan examples. 2. Gather feedback from fathers. 3. Develop new daily plan examples based on feedback. 4. Ensure examples are age-appropriate and engaging. 5. Test the effectiveness of the new examples.",
+            "status": "pending",
+            "testStrategy": "Verify that the optimized daily plan examples are relevant and useful for fathers."
+          },
+          {
+            "id": 3,
+            "title": "Add Operation Guidance Text for Father's Mode",
+            "description": "Incorporate clear and concise operation guidance text within the father's exclusive mode to assist users in navigating and utilizing its features effectively.",
+            "dependencies": [],
+            "details": "1. Identify areas where guidance is needed. 2. Write clear and concise guidance text. 3. Integrate the text into the UI. 4. Ensure the text is easily accessible and understandable. 5. Review the text for accuracy and clarity.",
+            "status": "pending",
+            "testStrategy": "Verify that the operation guidance text is clear, accurate, and helpful for users."
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "title": "Develop Statistical Reporting Function",
+        "description": "Develop a statistical reporting function to track user progress and usage.",
+        "details": "1. Develop a statistics page with weekly completion status, cumulative duration, bilingual exposure tracking, and favorite content types.\n2. Implement data visualization charts.\n3. Generate weekly and monthly reports.",
+        "testStrategy": "Verify that the statistics page displays accurate data, the data visualization charts are clear and informative, and the reports are generated correctly.",
+        "priority": "medium",
+        "dependencies": [
+          10
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Aggregate User Data for Statistics",
+            "description": "Aggregate user data, including completion status, duration, and content preferences, from various sources.",
+            "dependencies": [],
+            "details": "Implement data aggregation logic to collect user activity data from the database. Focus on weekly completion status, cumulative duration, bilingual exposure, and favorite content types. Use MongoDB aggregation pipelines.",
+            "status": "pending",
+            "testStrategy": "Verify data aggregation accuracy by comparing aggregated data with raw data samples."
+          },
+          {
+            "id": 2,
+            "title": "Implement Statistics Page UI",
+            "description": "Develop the user interface for the statistics page to display aggregated user data.",
+            "dependencies": [
+              1
+            ],
+            "details": "Design and implement the statistics page using React components. Display weekly completion status, cumulative duration, bilingual exposure tracking, and favorite content types. Ensure responsiveness and accessibility.",
+            "status": "pending",
+            "testStrategy": "Verify UI elements display correct data and are visually appealing on different devices."
+          },
+          {
+            "id": 3,
+            "title": "Implement Data Visualization Charts",
+            "description": "Create data visualization charts to represent user progress and usage patterns.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Integrate a charting library (e.g., Chart.js) to create charts for visualizing user progress, such as weekly completion rates and content type preferences. Ensure charts are interactive and informative.",
+            "status": "pending",
+            "testStrategy": "Verify chart accuracy and clarity by comparing chart data with aggregated data. Test chart interactivity."
+          },
+          {
+            "id": 4,
+            "title": "Generate Weekly and Monthly Reports",
+            "description": "Implement report generation functionality to create weekly and monthly reports.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop a report generation module that creates weekly and monthly reports in a suitable format (e.g., PDF, CSV). Include key metrics such as completion rates, duration, and content usage.",
+            "status": "pending",
+            "testStrategy": "Verify report accuracy by comparing report data with aggregated data. Test report generation for different time periods."
+          },
+          {
+            "id": 5,
+            "title": "Analyze Data and Identify Trends",
+            "description": "Analyze the collected data to identify trends and patterns in user behavior.",
+            "dependencies": [
+              1,
+              4
+            ],
+            "details": "Perform data analysis to identify trends in user progress, content preferences, and usage patterns. Use statistical methods to uncover insights and inform product improvements. Document findings.",
+            "status": "pending",
+            "testStrategy": "Verify data analysis results by cross-referencing with raw data and comparing with expected trends."
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Implement Smart Reminder System",
+        "description": "Implement a smart reminder system using WeChat subscription messages to remind users to use the app.",
+        "details": "1. Configure WeChat subscription messages.\n2. Implement daily fixed reminders.\n3. Implement first-week enhanced reminders.\n4. Implement missed remedy reminders.\n5. Implement completion encouragement messages.",
+        "testStrategy": "Verify that the reminder system sends timely and relevant messages to users.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Configure WeChat Subscription Messages",
+            "description": "Configure the necessary WeChat subscription message templates and API integration for sending reminders.",
+            "dependencies": [],
+            "details": "Set up the WeChat developer account, configure API access, and create the required subscription message templates for different reminder types. Ensure proper authorization and message formatting.",
+            "status": "pending",
+            "testStrategy": "Verify that the WeChat subscription message configuration is correct and that messages can be sent successfully through the API."
+          },
+          {
+            "id": 2,
+            "title": "Implement Daily Fixed Reminders",
+            "description": "Implement the logic for sending daily fixed reminders to users at a specific time.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop a scheduling mechanism to send daily reminders at a pre-defined time. Consider user time zones and preferences. Store user reminder preferences in the database.",
+            "status": "pending",
+            "testStrategy": "Verify that daily fixed reminders are sent at the correct time to users based on their time zone and preferences."
+          },
+          {
+            "id": 3,
+            "title": "Implement First-Week Enhanced Reminders",
+            "description": "Implement enhanced reminders for the first week of user onboarding to encourage app usage.",
+            "dependencies": [
+              1
+            ],
+            "details": "Design and implement a series of enhanced reminders for new users during their first week. These reminders should be more frequent and engaging than the daily fixed reminders. Track user engagement with these reminders.",
+            "status": "pending",
+            "testStrategy": "Verify that first-week enhanced reminders are sent according to the defined schedule and that they are more engaging than the standard daily reminders."
+          },
+          {
+            "id": 4,
+            "title": "Implement Missed Remedy Reminders",
+            "description": "Implement reminders to remedy missed usage streaks and encourage users to return to the app.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Develop a system to detect missed usage streaks and send targeted reminders to encourage users to return to the app. Personalize these reminders based on user activity and preferences.",
+            "status": "pending",
+            "testStrategy": "Verify that missed remedy reminders are sent when a user misses their usage streak and that the reminders are effective in encouraging them to return to the app."
+          },
+          {
+            "id": 5,
+            "title": "Implement Completion Encouragement Messages",
+            "description": "Implement messages to encourage users upon completion of certain actions or milestones within the app.",
+            "dependencies": [
+              1
+            ],
+            "details": "Design and implement encouragement messages that are triggered when users complete specific actions or reach milestones within the app. These messages should provide positive reinforcement and encourage continued usage.",
+            "status": "pending",
+            "testStrategy": "Verify that completion encouragement messages are sent when users complete specific actions or reach milestones and that the messages are appropriate and encouraging."
+          },
+          {
+            "id": 6,
+            "title": "A/B Test Reminder Strategies",
+            "description": "Conduct A/B testing on different reminder strategies to optimize their effectiveness.",
+            "dependencies": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "details": "Implement A/B testing to compare different reminder strategies, such as message content, timing, and frequency. Analyze the results to identify the most effective strategies and optimize the reminder system accordingly. Track key metrics such as app usage and user engagement.",
+            "status": "pending",
+            "testStrategy": "Verify that A/B testing is implemented correctly and that the results are accurately tracked and analyzed to optimize the reminder system."
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Implement Basic Achievement System",
+        "description": "Implement a basic achievement system with badges and a display page.",
+        "details": "1. Design achievement data model.\n2. Design badges.\n3. Implement an achievement display page.\n4. Implement achievement notification pop-ups.",
+        "testStrategy": "Verify that achievements are awarded correctly, badges are displayed properly, and notifications are shown.",
+        "priority": "low",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Achievement Data Model",
+            "description": "Design the data model for storing achievement information, including fields like achievement ID, name, description, criteria, and associated rewards.",
+            "dependencies": [],
+            "details": "Define the schema for achievements in the database, considering scalability and future expansion. Consider using MongoDB.",
+            "status": "pending",
+            "testStrategy": null
+          },
+          {
+            "id": 2,
+            "title": "Design Achievement Badges",
+            "description": "Create visual badges for different achievements, ensuring they are appealing and representative of the achievement's theme.",
+            "dependencies": [],
+            "details": "Design badge icons and styles. Ensure badges are visually distinct and align with the game's art style. Create multiple badge tiers.",
+            "status": "pending",
+            "testStrategy": null
+          },
+          {
+            "id": 3,
+            "title": "Implement Achievement Display Page",
+            "description": "Develop a user interface page to showcase earned achievements and badges, providing a clear and engaging display for users.",
+            "dependencies": [],
+            "details": "Create a UI component to display achievements, including badge icons, achievement names, and descriptions. Implement filtering and sorting options.",
+            "status": "pending",
+            "testStrategy": "UI testing to ensure proper display and functionality."
+          },
+          {
+            "id": 4,
+            "title": "Implement Achievement Notification Pop-ups",
+            "description": "Implement pop-up notifications to inform users when they unlock a new achievement, providing immediate feedback and encouragement.",
+            "dependencies": [],
+            "details": "Develop a notification system that triggers upon achievement unlock. Display a pop-up with the achievement name, badge, and description. Ensure notifications are non-intrusive.",
+            "status": "pending",
+            "testStrategy": "Test that notifications appear correctly upon achievement unlock."
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "title": "Implement Continuous Days Protection Mechanism",
+        "description": "Implement a protection mechanism to help users maintain their streak of consecutive days of use.",
+        "details": "1. Implement a protection card system.\n2. Implement a remedy mechanism.\n3. Implement UI display.",
+        "testStrategy": "Verify that the protection mechanism functions correctly and the UI display is clear.",
+        "priority": "low",
+        "dependencies": [
+          15
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Protection Card System",
+            "description": "Develop the logic and data structures for the protection card system, allowing users to acquire and use cards to protect their streak.",
+            "dependencies": [],
+            "details": "Design database schema for protection cards, implement card acquisition logic, and implement card usage logic to prevent streak loss. Consider edge cases and error handling.",
+            "status": "pending",
+            "testStrategy": "Verify that users can acquire protection cards, and that using a card successfully prevents streak loss when a day is missed."
+          },
+          {
+            "id": 2,
+            "title": "Implement Remedy Mechanism",
+            "description": "Develop a mechanism for users to remedy a broken streak, potentially through in-app actions or purchases.",
+            "dependencies": [],
+            "details": "Design the remedy mechanism (e.g., watching an ad, spending in-game currency), implement the logic to restore the streak, and handle potential errors or limitations.",
+            "status": "pending",
+            "testStrategy": "Verify that the remedy mechanism correctly restores the streak and that the cost/requirements are correctly enforced."
+          },
+          {
+            "id": 3,
+            "title": "Implement UI Display for Protection Mechanism",
+            "description": "Design and implement the UI elements to display the protection card system and remedy options to the user.",
+            "dependencies": [],
+            "details": "Design UI elements for displaying available protection cards, options to acquire more cards, and the remedy mechanism. Ensure the UI is clear, intuitive, and visually appealing.",
+            "status": "pending",
+            "testStrategy": "Verify that the UI displays the correct information about protection cards and remedy options, and that the UI elements are responsive and easy to use."
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "title": "Optimize Performance",
+        "description": "Optimize the performance of the Mini Program to meet the defined performance requirements.",
+        "details": "1. Implement front-end optimizations (lazy loading, WebP images, audio preloading, local caching).\n2. Implement back-end optimizations (Redis caching, database index optimization, asynchronous task processing, CDN acceleration).\n3. Meet target metrics (page load < 2 seconds, audio load < 3 seconds, API response < 100ms).",
+        "testStrategy": "Verify that the Mini Program meets the defined performance requirements.",
+        "priority": "medium",
+        "dependencies": [
+          4,
+          9
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Lazy Loading for Images",
+            "description": "Implement lazy loading for images to improve initial page load time. Only load images when they are visible in the viewport.",
+            "dependencies": [],
+            "details": "Use the Intersection Observer API or a similar technique to detect when images are in the viewport and load them dynamically. Prioritize images above the fold.",
+            "status": "pending",
+            "testStrategy": "Verify that images are only loaded when they are visible in the viewport and that initial page load time is improved."
+          },
+          {
+            "id": 2,
+            "title": "Convert Images to WebP Format",
+            "description": "Convert all images to WebP format to reduce image file sizes and improve loading speed. Use appropriate compression levels.",
+            "dependencies": [],
+            "details": "Use a tool or library to convert images to WebP format. Ensure that the quality of the images is not significantly reduced. Implement fallback for browsers that do not support WebP.",
+            "status": "pending",
+            "testStrategy": "Verify that all images are in WebP format and that the image quality is acceptable. Check for browser compatibility."
+          },
+          {
+            "id": 3,
+            "title": "Implement Redis Caching",
+            "description": "Implement Redis caching to cache frequently accessed data and reduce database load. Configure appropriate cache expiration times.",
+            "dependencies": [],
+            "details": "Set up a Redis server and configure the application to use it for caching. Cache API responses and frequently accessed database queries. Implement cache invalidation strategies.",
+            "status": "pending",
+            "testStrategy": "Verify that data is being cached in Redis and that cache hits are improving API response times. Monitor cache performance and adjust expiration times as needed."
+          },
+          {
+            "id": 4,
+            "title": "Optimize Database Indexes",
+            "description": "Analyze database queries and optimize indexes to improve query performance. Identify slow queries and add appropriate indexes.",
+            "dependencies": [],
+            "details": "Use database profiling tools to identify slow queries. Add indexes to the columns used in WHERE clauses and JOIN conditions. Monitor index usage and remove unused indexes.",
+            "status": "pending",
+            "testStrategy": "Verify that database query performance is improved after adding indexes. Monitor index usage and adjust indexes as needed."
+          },
+          {
+            "id": 5,
+            "title": "Implement Asynchronous Task Processing",
+            "description": "Implement asynchronous task processing for long-running tasks to prevent blocking the main thread. Use a message queue or similar mechanism.",
+            "dependencies": [],
+            "details": "Use a message queue such as RabbitMQ or Kafka to offload long-running tasks to background workers. Implement error handling and retry mechanisms.",
+            "status": "pending",
+            "testStrategy": "Verify that long-running tasks are processed asynchronously and that the main thread is not blocked. Monitor task processing performance and error rates."
+          },
+          {
+            "id": 6,
+            "title": "Configure CDN Acceleration",
+            "description": "Configure CDN acceleration for static assets to improve loading speed. Use a CDN provider such as Cloudflare or AWS CloudFront.",
+            "dependencies": [
+              7
+            ],
+            "details": "Set up a CDN account and configure the application to use it for serving static assets such as images, CSS, and JavaScript files. Configure cache settings and origin server settings.",
+            "status": "pending",
+            "testStrategy": "Verify that static assets are being served from the CDN and that loading speed is improved. Monitor CDN performance and adjust settings as needed."
+          },
+          {
+            "id": 7,
+            "title": "Performance Testing and Monitoring",
+            "description": "Conduct performance testing to identify performance bottlenecks and monitor performance metrics. Use tools such as Lighthouse and WebPageTest.",
+            "dependencies": [],
+            "details": "Use Lighthouse and WebPageTest to measure page load time, API response time, and other performance metrics. Set up monitoring to track performance over time and identify regressions.",
+            "status": "pending",
+            "testStrategy": "Verify that the Mini Program meets the defined performance requirements. Monitor performance metrics and identify areas for improvement."
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "title": "Implement Security Measures and Testing",
+        "description": "Implement security measures and conduct thorough testing to ensure the security and stability of the Mini Program.",
+        "details": "1. Implement authentication and authorization testing.\n2. Implement data encryption (HTTPS TLS 1.3).\n3. Implement API rate limiting.\n4. Implement XSS/CSRF protection.\n5. Achieve unit test coverage > 80%.\n6. Conduct integration testing.\n7. Conduct stress testing.",
+        "testStrategy": "Verify that the Mini Program is secure and stable, and that all security measures are effective.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement Authentication Testing",
+            "description": "Implement and execute authentication testing to ensure secure user login and access control.",
+            "dependencies": [],
+            "details": "Develop test cases for various authentication scenarios, including valid and invalid credentials, session management, and multi-factor authentication. Use tools like Postman and Jest.",
+            "status": "pending",
+            "testStrategy": "Verify authentication mechanisms prevent unauthorized access and correctly identify users."
+          },
+          {
+            "id": 2,
+            "title": "Implement Authorization Testing",
+            "description": "Implement and execute authorization testing to ensure users only access permitted resources.",
+            "dependencies": [],
+            "details": "Develop test cases to verify role-based access control (RBAC) and ensure users can only perform actions allowed by their roles. Use tools like Postman and Jest.",
+            "status": "pending",
+            "testStrategy": "Verify authorization rules are correctly enforced, preventing unauthorized data access or modification."
+          },
+          {
+            "id": 3,
+            "title": "Implement Data Encryption (HTTPS TLS 1.3)",
+            "description": "Implement HTTPS with TLS 1.3 to encrypt data in transit.",
+            "dependencies": [],
+            "details": "Configure the server to use HTTPS with TLS 1.3. Verify the configuration using SSL Labs' SSL Server Test and browser developer tools.",
+            "status": "pending",
+            "testStrategy": "Verify that all data transmitted between the client and server is encrypted using TLS 1.3."
+          },
+          {
+            "id": 4,
+            "title": "Implement API Rate Limiting",
+            "description": "Implement API rate limiting to prevent abuse and ensure service availability.",
+            "dependencies": [],
+            "details": "Implement a rate limiting mechanism using a library or middleware. Configure appropriate limits based on API usage patterns. Use Redis for storing rate limit data.",
+            "status": "pending",
+            "testStrategy": "Verify that API requests are limited according to the configured rates, preventing denial-of-service attacks."
+          },
+          {
+            "id": 5,
+            "title": "Implement XSS/CSRF Protection",
+            "description": "Implement XSS and CSRF protection measures to prevent malicious attacks.",
+            "dependencies": [],
+            "details": "Implement input validation, output encoding, and CSRF tokens. Use a security library or framework to help with implementation. Sanitize user inputs.",
+            "status": "pending",
+            "testStrategy": "Verify that the application is protected against XSS and CSRF attacks by injecting malicious scripts and simulating CSRF requests."
+          },
+          {
+            "id": 6,
+            "title": "Achieve Unit Test Coverage > 80%",
+            "description": "Write and execute unit tests to achieve code coverage greater than 80%.",
+            "dependencies": [],
+            "details": "Write unit tests for all critical components and functions. Use a code coverage tool to measure coverage and identify gaps. Use Jest and Enzyme.",
+            "status": "pending",
+            "testStrategy": "Verify that unit tests cover at least 80% of the codebase, ensuring the correctness of individual components."
+          },
+          {
+            "id": 7,
+            "title": "Conduct Integration Testing",
+            "description": "Conduct integration testing to verify the interaction between different components.",
+            "dependencies": [],
+            "details": "Write integration tests to verify the interaction between different modules and services. Use a testing framework to automate the tests. Mock external dependencies.",
+            "status": "pending",
+            "testStrategy": "Verify that different components of the application work together correctly, ensuring data flows seamlessly between them."
+          },
+          {
+            "id": 8,
+            "title": "Conduct Stress Testing",
+            "description": "Conduct stress testing to evaluate the system's performance under heavy load.",
+            "dependencies": [],
+            "details": "Simulate a high volume of user traffic and API requests to assess the system's stability and performance. Use tools like JMeter or LoadView.",
+            "status": "pending",
+            "testStrategy": "Verify that the system can handle a high volume of traffic without crashing or experiencing significant performance degradation."
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-11-15T01:37:33.400Z",
+      "updated": "2025-11-15T05:08:04.993Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

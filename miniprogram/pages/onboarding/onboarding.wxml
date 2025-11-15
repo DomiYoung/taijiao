@@ -1,0 +1,84 @@
+<!--用户引导页面-->
+<view class="onboarding-container">
+  <!-- 内容区域 -->
+  <view class="content-area">
+    <!-- 步骤内容 -->
+    <view class="step-content {{isAnimating ? 'animating' : ''}}">
+      <!-- 图片区域替换为图标区域 -->
+      <view class="icon-container">
+        <view class="step-icon step-icon-{{currentStep + 1}} {{steps[currentStep].animation}}">
+          <!-- 根据步骤显示不同的图标 -->
+          <text wx:if="{{currentStep === 0}}" class="icon-emoji">🎵</text>
+          <text wx:elif="{{currentStep === 1}}" class="icon-emoji">📅</text>
+          <text wx:elif="{{currentStep === 2}}" class="icon-emoji">🎼</text>
+          <text wx:else class="icon-emoji">✨</text>
+        </view>
+        
+        <!-- 装饰元素 -->
+        <view class="decoration-circle circle-1"></view>
+        <view class="decoration-circle circle-2"></view>
+        <view class="decoration-circle circle-3"></view>
+      </view>
+
+      <!-- 文字区域 -->
+      <view class="text-container">
+        <text class="step-title">{{steps[currentStep].title}}</text>
+        <text class="step-description">{{steps[currentStep].description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部控制区域 -->
+  <view class="bottom-area">
+    <!-- 进度指示器 -->
+    <view class="progress-indicators">
+      <view 
+        wx:for="{{steps}}" 
+        wx:key="index"
+        class="progress-dot {{currentStep === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onDotTap"
+      ></view>
+    </view>
+
+    <!-- 步骤计数 -->
+    <view class="step-counter">
+      <text>{{currentStep + 1}} / {{totalSteps}}</text>
+    </view>
+
+    <!-- 控制按钮 -->
+    <view class="control-buttons">
+      <!-- 跳过按钮 -->
+      <view class="skip-button" bindtap="onSkip">
+        <text>跳过</text>
+      </view>
+
+      <!-- 导航按钮 -->
+      <view class="nav-buttons">
+        <!-- 上一步按钮 -->
+        <view 
+          class="nav-button prev-button {{currentStep === 0 ? 'disabled' : ''}}" 
+          bindtap="onPrevious"
+          wx:if="{{currentStep > 0}}"
+        >
+          <text>上一步</text>
+        </view>
+
+        <!-- 下一步/开始按钮 -->
+        <view 
+          class="nav-button next-button {{currentStep === totalSteps - 1 ? 'start-button' : ''}}" 
+          bindtap="onNext"
+        >
+          <text>{{currentStep === totalSteps - 1 ? '开始胎教' : '下一步'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 触摸响应区域 -->
+<view 
+  class="touch-area" 
+  bindtouchstart="onTouchStart" 
+  bindtouchend="onTouchEnd"
+></view>

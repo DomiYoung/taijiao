@@ -1,0 +1,143 @@
+<!--首页-->
+<view class="container">
+  <!-- 顶部用户信息 -->
+  <view class="user-info card">
+    <view class="flex-between">
+      <view class="flex">
+        <view class="avatar-container">
+          <image class="avatar" src="{{userInfo.avatarUrl || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
+          <view class="avatar-badge">{{currentWeek}}</view>
+        </view>
+        <view class="user-details">
+          <text class="username">{{userInfo.nickName || '准妈妈'}}</text>
+          <text class="pregnancy-week">孕 {{currentWeek}} 周 {{currentDay}} 天</text>
+          <text class="greeting">今日胎教计划为您准备好啦 ✨</text>
+        </view>
+      </view>
+      <view class="settings-btn" bindtap="onSettingsTap">
+        <text class="settings-icon">⚙️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日计划主卡片 -->
+  <view class="main-plan card">
+    <view class="plan-header">
+      <view class="plan-title-section">
+        <text class="plan-title">今日胎教计划</text>
+        <text class="plan-subtitle">为宝宝精心挑选</text>
+      </view>
+      <view class="plan-time-badge">
+        <text class="plan-time">{{todayPlan.scheduledTime}}</text>
+      </view>
+    </view>
+
+    <view class="plan-content">
+      <view class="content-info">
+        <view class="content-type-badge">{{todayPlan.contentType}}</view>
+        <text class="content-title">{{todayPlan.title}}</text>
+        <view class="content-meta">
+          <text class="content-duration">⏱️ {{todayPlan.duration}}分钟</text>
+          <text class="content-quality">🎵 高品质音频</text>
+        </view>
+      </view>
+
+      <view class="play-button" bindtap="onPlayTap">
+        <view class="play-icon">▶️</view>
+        <view class="play-ripple"></view>
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-section">
+      <view class="progress-header">
+        <text class="progress-label">今日完成度</text>
+        <text class="progress-text">{{completedCount}}/{{totalCount}} 已完成</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{completionRate}}%"></view>
+        <view class="progress-glow" style="width: {{completionRate}}%"></view>
+      </view>
+    </view>
+
+    <!-- 操作提示 -->
+    <view class="tips">
+      <text class="tips-icon">💡</text>
+      <text class="tips-content">找个安静的地方，距离肚子50厘米，可以轻轻抚摸肚子</text>
+    </view>
+  </view>
+
+  <!-- 其他场次 -->
+  <view class="other-sessions">
+    <view class="section-header flex-between">
+      <view class="section-title-group">
+        <text class="section-title">其他场次</text>
+        <text class="section-count">{{otherSessions.length}}个计划</text>
+      </view>
+      <text class="section-more" bindtap="onShowAllSessions">查看全部 →</text>
+    </view>
+
+    <view class="session-list">
+      <view class="session-item card" wx:for="{{otherSessions}}" wx:key="id">
+        <view class="session-left">
+          <view class="session-time-badge {{item.completed ? 'completed' : ''}}">
+            {{item.scheduledTime}}
+          </view>
+          <view class="session-content">
+            <text class="session-title">{{item.title}}</text>
+            <text class="session-status-text">
+              {{item.completed ? '✅ 已完成' : '⏳ 待进行'}}
+            </text>
+          </view>
+        </view>
+        
+        <view class="session-actions">
+          <view class="refresh-btn" bindtap="onRefreshSession" data-id="{{item.id}}" wx:if="{{!item.completed}}">
+            <text class="refresh-icon">🔄</text>
+            <text>换一换</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card card">
+    <view class="stats-header">
+      <text class="stats-title">本周胎教统计</text>
+      <text class="stats-period">第{{currentWeek}}周</text>
+    </view>
+    <view class="stats-content">
+      <view class="stat-item">
+        <text class="stat-number">{{completedCount * 7}}</text>
+        <text class="stat-label">累计分钟</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-number">{{Math.floor(completionRate)}}%</text>
+        <text class="stat-label">完成率</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-number">{{currentDay}}</text>
+        <text class="stat-label">连续天数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="onResourcesTap">
+      <view class="action-icon">🎼</view>
+      <text>资源库</text>
+    </view>
+    <view class="action-item" bindtap="onStatisticsTap">
+      <view class="action-icon">📊</view>
+      <text>统计</text>
+    </view>
+    <view class="action-item" bindtap="onHistoryTap">
+      <view class="action-icon">📚</view>
+      <text>历史</text>
+    </view>
+  </view>
+</view>
