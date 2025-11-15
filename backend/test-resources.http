@@ -1,0 +1,277 @@
+### 胎教小程序 - 资源管理 API 测试
+### Created: 2025-11-15
+
+@baseUrl = http://localhost:3000/api
+@testToken = eyJhbGci...  # 替换为实际的JWT Token
+
+### ========================================
+### 1. 创建资源 (需要管理员权限)
+### ========================================
+
+POST {{baseUrl}}/resources
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "title": "巴赫钢琴曲集",
+  "description": "经典巴赫钢琴曲，适合胎教，促进宝宝智力发展",
+  "type": "music",
+  "language": "zh",
+  "category": "classical",
+  "duration": 1800,
+  "audioUrl": "https://cdn.taijiao.com/audio/bach-piano-collection.mp3",
+  "coverUrl": "https://cdn.taijiao.com/images/bach-cover.jpg",
+  "weekRangeStart": 16,
+  "weekRangeEnd": 32,
+  "recommendedTime": "evening",
+  "targetAudience": "both",
+  "difficulty": 2,
+  "tags": ["classical", "relaxing", "intelligence"],
+  "metadata": {
+    "fileSize": 25600000,
+    "format": "mp3",
+    "bitrate": 320,
+    "sampleRate": 44100,
+    "artist": "Bach",
+    "album": "Prenatal Music Collection"
+  }
+}
+
+### ========================================
+### 2. 获取资源列表 (公开接口)
+### ========================================
+
+GET {{baseUrl}}/resources?page=1&limit=10&sortBy=createdAt&sortOrder=desc
+
+### 按类型过滤
+GET {{baseUrl}}/resources?type=music&page=1&limit=5
+
+### 按孕周过滤
+GET {{baseUrl}}/resources?week=20&targetAudience=mom&recommendedTime=evening
+
+### 搜索资源
+GET {{baseUrl}}/resources?search=巴赫&language=zh
+
+### ========================================
+### 3. 获取单个资源详情
+### ========================================
+
+GET {{baseUrl}}/resources/60a8f9c2d1234567890abcde
+
+### ========================================
+### 4. 更新资源 (需要管理员权限)
+### ========================================
+
+PUT {{baseUrl}}/resources/60a8f9c2d1234567890abcde
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "title": "巴赫钢琴曲集 - 精选版",
+  "description": "精选巴赫最适合胎教的钢琴曲",
+  "difficulty": 3,
+  "tags": ["classical", "relaxing", "intelligence", "premium"]
+}
+
+### ========================================
+### 5. 审核资源 (管理员功能)
+### ========================================
+
+### 审核通过
+POST {{baseUrl}}/resources/60a8f9c2d1234567890abcde/approve
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "status": "approved",
+  "reviewNotes": "音质优秀，内容适合胎教，审核通过"
+}
+
+### 审核拒绝
+POST {{baseUrl}}/resources/60a8f9c2d1234567890abcde/approve
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "status": "rejected",
+  "reviewNotes": "音质不符合标准，需要重新录制"
+}
+
+### ========================================
+### 6. 播放统计接口
+### ========================================
+
+### 记录播放事件
+POST {{baseUrl}}/resources/60a8f9c2d1234567890abcde/analytics
+Content-Type: application/json
+
+{
+  "event": "play",
+  "userId": "user123",
+  "metadata": {
+    "playDuration": 300,
+    "device": "iPhone",
+    "location": "home"
+  }
+}
+
+### 记录喜欢事件
+POST {{baseUrl}}/resources/60a8f9c2d1234567890abcde/analytics
+Content-Type: application/json
+
+{
+  "event": "like",
+  "userId": "user123"
+}
+
+### 记录完成事件
+POST {{baseUrl}}/resources/60a8f9c2d1234567890abcde/analytics
+Content-Type: application/json
+
+{
+  "event": "complete",
+  "userId": "user123",
+  "metadata": {
+    "completedAt": "2025-11-15T10:30:00Z",
+    "totalDuration": 1800
+  }
+}
+
+### ========================================
+### 7. 获取统计信息
+### ========================================
+
+### 获取整体统计概览
+GET {{baseUrl}}/resources/analytics/overview
+
+### 获取单个资源详细统计
+GET {{baseUrl}}/resources/60a8f9c2d1234567890abcde/analytics/details
+
+### ========================================
+### 8. 推荐接口
+### ========================================
+
+### 基础推荐 (根据孕周和偏好)
+GET {{baseUrl}}/resources/recommendations/basic?week=24&targetAudience=mom&recommendedTime=bedtime&limit=5
+
+### 个性化推荐 (需要登录)
+GET {{baseUrl}}/resources/recommendations/personalized?week=24&targetAudience=mom&recommendedTime=bedtime&preferences=classical,relaxing&excludeCompleted=true&limit=10
+Authorization: Bearer {{testToken}}
+
+### 获取热门资源
+GET {{baseUrl}}/resources/popular/week?type=music&limit=10
+
+GET {{baseUrl}}/resources/popular/month?limit=20
+
+GET {{baseUrl}}/resources/popular/all?type=story&limit=15
+
+### ========================================
+### 9. 搜索接口
+### ========================================
+
+### 文本搜索
+GET {{baseUrl}}/resources/search/巴赫?type=music&language=zh
+
+GET {{baseUrl}}/resources/search/莫扎特?week=20&targetAudience=both
+
+### ========================================
+### 10. 管理员批量操作
+### ========================================
+
+### 批量审核通过
+POST {{baseUrl}}/resources/batch/status
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "ids": ["60a8f9c2d1234567890abcde", "60a8f9c2d1234567890abcdf"],
+  "status": "approved"
+}
+
+### 批量拒绝
+POST {{baseUrl}}/resources/batch/status
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "ids": ["60a8f9c2d1234567890abce0", "60a8f9c2d1234567890abce1"],
+  "status": "rejected"
+}
+
+### ========================================
+### 11. 资源清理 (管理员功能)
+### ========================================
+
+### 清理过期和无效资源
+POST {{baseUrl}}/resources/cleanup
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 12. 软删除资源
+### ========================================
+
+DELETE {{baseUrl}}/resources/60a8f9c2d1234567890abcde
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### CURL 命令示例
+### ========================================
+
+# 1. 创建资源
+curl -X POST "http://localhost:3000/api/resources" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "测试音频",
+    "description": "测试用胎教音频",
+    "type": "music",
+    "language": "zh",
+    "category": "classical",
+    "duration": 600,
+    "audioUrl": "https://example.com/test.mp3",
+    "weekRangeStart": 20,
+    "weekRangeEnd": 30,
+    "recommendedTime": "evening",
+    "targetAudience": "both"
+  }'
+
+# 2. 获取资源列表
+curl -X GET "http://localhost:3000/api/resources?page=1&limit=5&type=music"
+
+# 3. 记录播放统计
+curl -X POST "http://localhost:3000/api/resources/RESOURCE_ID/analytics" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "event": "play",
+    "userId": "test_user"
+  }'
+
+# 4. 获取推荐
+curl -X GET "http://localhost:3000/api/resources/recommendations/basic?week=25&targetAudience=mom&recommendedTime=bedtime&limit=5"
+
+### ========================================
+### 错误场景测试
+### ========================================
+
+### 测试无效的资源创建数据
+POST {{baseUrl}}/resources
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "type": "invalid_type",
+  "weekRangeStart": 50,
+  "weekRangeEnd": 10
+}
+
+### 测试不存在的资源ID
+GET {{baseUrl}}/resources/invalid_resource_id
+
+### 测试无权限访问
+POST {{baseUrl}}/resources/60a8f9c2d1234567890abcde/approve
+Content-Type: application/json
+
+{
+  "status": "approved"
+}

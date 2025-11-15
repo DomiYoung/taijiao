@@ -1,0 +1,246 @@
+### 胎教小程序 - 文件上传与CDN API 测试
+### Created: 2025-11-15
+
+@baseUrl = http://localhost:3000/api
+@testToken = eyJhbGci...  # 替换为实际的JWT Token
+
+### ========================================
+### 1. 生成预签名上传URL (推荐方式)
+### ========================================
+
+POST {{baseUrl}}/upload/presigned
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "originalFileName": "sample-music.mp3",
+  "mimeType": "audio/mpeg",
+  "fileSize": 5242880,
+  "uploadType": "presigned"
+}
+
+### ========================================
+### 2. 使用预签名URL上传文件
+### ========================================
+
+### 注意：这个请求需要使用上面返回的uploadUrl
+### PUT https://taijiao-resources.cos.ap-beijing.myqcloud.com/audio/user123/1699999999-abcd1234.mp3?sign=xxx
+### Content-Type: audio/mpeg
+### 
+### [Binary file content]
+
+### ========================================
+### 3. 直接上传文件 (备用方式)
+### ========================================
+
+POST {{baseUrl}}/upload/direct
+Authorization: Bearer {{testToken}}
+Content-Type: multipart/form-data
+
+# 在实际使用中，需要使用文件上传工具发送二进制文件
+# 这里展示 CURL 命令示例：
+# curl -X POST "http://localhost:3000/api/upload/direct" \
+#   -H "Authorization: Bearer YOUR_TOKEN" \
+#   -F "file=@/path/to/your/audio.mp3"
+
+### ========================================
+### 4. 获取文件信息
+### ========================================
+
+GET {{baseUrl}}/upload/info/audio/user123/1699999999-abcd1234.mp3
+
+### ========================================
+### 5. 音频转码
+### ========================================
+
+### 触发转码任务
+POST {{baseUrl}}/upload/transcode
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "sourceKey": "audio/user123/1699999999-abcd1234.mp3",
+  "targetFormats": ["mp3", "aac", "wav"]
+}
+
+### 查询转码状态
+GET {{baseUrl}}/upload/transcode/abc123def456
+
+### ========================================
+### 6. CDN 管理
+### ========================================
+
+### 刷新CDN缓存
+POST {{baseUrl}}/upload/cdn/refresh
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "urls": [
+    "https://cdn.taijiao.com/audio/user123/1699999999-abcd1234.mp3",
+    "https://cdn.taijiao.com/audio/user123/1699999999-abcd1234.aac"
+  ]
+}
+
+### 获取CDN统计
+GET {{baseUrl}}/upload/cdn/stats?startDate=2025-11-01&endDate=2025-11-15&urls=https://cdn.taijiao.com/audio/popular-music.mp3
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 7. 文件删除
+### ========================================
+
+### 删除单个文件
+DELETE {{baseUrl}}/upload/audio/user123/1699999999-abcd1234.mp3
+Authorization: Bearer {{testToken}}
+
+### 批量删除文件
+DELETE {{baseUrl}}/upload/batch
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "keys": [
+    "audio/user123/1699999999-abcd1234.mp3",
+    "audio/user123/1699999999-abcd1235.mp3",
+    "audio/user123/1699999999-abcd1236.mp3"
+  ]
+}
+
+### ========================================
+### CURL 命令示例
+### ========================================
+
+# 1. 生成预签名URL
+curl -X POST "http://localhost:3000/api/upload/presigned" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "originalFileName": "test-audio.mp3",
+    "mimeType": "audio/mpeg",
+    "fileSize": 5242880
+  }'
+
+# 2. 使用预签名URL上传文件
+# curl -X PUT "PRESIGNED_URL_FROM_STEP_1" \
+#   -H "Content-Type: audio/mpeg" \
+#   --data-binary @test-audio.mp3
+
+# 3. 直接上传文件
+curl -X POST "http://localhost:3000/api/upload/direct" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "file=@test-audio.mp3"
+
+# 4. 获取文件信息
+curl -X GET "http://localhost:3000/api/upload/info/audio/user123/test-audio.mp3"
+
+# 5. 触发音频转码
+curl -X POST "http://localhost:3000/api/upload/transcode" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sourceKey": "audio/user123/test-audio.mp3",
+    "targetFormats": ["mp3", "aac"]
+  }'
+
+# 6. 查询转码状态
+curl -X GET "http://localhost:3000/api/upload/transcode/JOB_ID"
+
+# 7. 刷新CDN缓存
+curl -X POST "http://localhost:3000/api/upload/cdn/refresh" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": ["https://cdn.taijiao.com/audio/user123/test-audio.mp3"]
+  }'
+
+# 8. 获取CDN统计
+curl -X GET "http://localhost:3000/api/upload/cdn/stats?startDate=2025-11-01&endDate=2025-11-15" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+### ========================================
+### 完整工作流示例
+### ========================================
+
+# 步骤1: 生成预签名URL
+POST {{baseUrl}}/upload/presigned
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "originalFileName": "classical-music-collection.mp3",
+  "mimeType": "audio/mpeg",
+  "fileSize": 25600000
+}
+
+# 步骤2: 使用返回的uploadUrl通过PUT请求上传文件
+# 请使用上面返回的uploadUrl
+
+# 步骤3: 创建资源记录
+POST {{baseUrl}}/resources
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "title": "古典音乐精选",
+  "description": "适合胎教的古典音乐合集",
+  "type": "music",
+  "language": "zh",
+  "category": "classical",
+  "duration": 1800,
+  "audioUrl": "{{CDN_URL_FROM_STEP_1}}",
+  "weekRangeStart": 16,
+  "weekRangeEnd": 32,
+  "recommendedTime": "evening",
+  "targetAudience": "both",
+  "tags": ["classical", "relaxing", "prenatal"]
+}
+
+# 步骤4: 触发音频转码（可选）
+POST {{baseUrl}}/upload/transcode
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "sourceKey": "{{FILE_KEY_FROM_STEP_1}}",
+  "targetFormats": ["aac", "wav"]
+}
+
+### ========================================
+### 错误场景测试
+### ========================================
+
+### 测试无效文件类型
+POST {{baseUrl}}/upload/presigned
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "originalFileName": "invalid-file.txt",
+  "mimeType": "text/plain",
+  "fileSize": 1024
+}
+
+### 测试文件过大
+POST {{baseUrl}}/upload/presigned
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "originalFileName": "huge-file.mp3",
+  "mimeType": "audio/mpeg",
+  "fileSize": 209715200
+}
+
+### 测试无权限访问
+POST {{baseUrl}}/upload/presigned
+Content-Type: application/json
+
+{
+  "originalFileName": "test.mp3",
+  "mimeType": "audio/mpeg",
+  "fileSize": 5242880
+}
+
+### 测试不存在的文件信息
+GET {{baseUrl}}/upload/info/nonexistent/path/file.mp3

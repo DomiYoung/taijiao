@@ -4,6 +4,8 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
+import { ResourceModule } from './resources/resource.module';
+import { UploadModule } from './upload/upload.module';
 
 @Module({
   imports: [
@@ -48,6 +50,8 @@ import { UserModule } from './user/user.module';
     // 功能模块
     AuthModule,
     UserModule,
+    ResourceModule,
+    UploadModule,
   ],
   controllers: [],
   providers: [],
