@@ -15,7 +15,10 @@ import {
   ParseIntPipe,
   ValidationPipe,
   UsePipes,
+  BadRequestException,
 } from '@nestjs/common';
+import { Request as ExpressRequest } from 'express';
+import '../common/interfaces/auth.interface'; // 导入认证接口扩展
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { ResourceService } from './resource.service';
 import {
@@ -32,6 +35,14 @@ export class ResourceController {
 
   constructor(private readonly resourceService: ResourceService) {}
 
+  // 辅助方法：获取用户ID
+  private getUserId(req: ExpressRequest): string {
+    if (!req.user) {
+      throw new BadRequestException('用户认证信息缺失');
+    }
+    return this.getUserId(req);
+  }
+
   /**
    * 创建新资源（需要管理员权限）
    * POST /api/resources
@@ -39,9 +50,9 @@ export class ResourceController {
   @Post()
   @UseGuards(JwtAuthGuard)
   @UsePipes(new ValidationPipe())
-  async create(@Body() createResourceDto: CreateResourceDto, @Request() req) {
+  async create(@Body() createResourceDto: CreateResourceDto, @Request() req: ExpressRequest) {
     try {
-      const uploadedBy = req.user.openid;
+      const uploadedBy = this.getUserId(req);
       const resource = await this.resourceService.create(createResourceDto, uploadedBy);
       
       this.logger.log(`资源创建成功: ${resource._id} by ${uploadedBy}`);
@@ -111,10 +122,10 @@ export class ResourceController {
   async update(
     @Param('id') id: string,
     @Body() updateResourceDto: UpdateResourceDto,
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const updatedBy = req.user.openid;
+      const updatedBy = this.getUserId(req);
       const resource = await this.resourceService.update(id, updateResourceDto);
       
       this.logger.log(`资源更新成功: ${id} by ${updatedBy}`);
@@ -136,9 +147,9 @@ export class ResourceController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
-  async remove(@Param('id') id: string, @Request() req) {
+  async remove(@Param('id') id: string, @Request() req: ExpressRequest) {
     try {
-      const deletedBy = req.user.openid;
+      const deletedBy = this.getUserId(req);
       await this.resourceService.remove(id);
       
       this.logger.log(`资源删除成功: ${id} by ${deletedBy}`);
@@ -158,10 +169,10 @@ export class ResourceController {
   async approve(
     @Param('id') id: string,
     @Body() approveDto: ApproveResourceDto,
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const approvedBy = req.user.openid;
+      const approvedBy = this.getUserId(req);
       const resource = await this.resourceService.approve(id, approveDto, approvedBy);
       
       this.logger.log(`资源审核完成: ${id} -> ${approveDto.status} by ${approvedBy}`);
@@ -293,10 +304,10 @@ export class ResourceController {
       excludeCompleted?: boolean;
       limit?: number;
     },
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const userId = req.user.openid;
+      const userId = this.getUserId(req);
       const userProfile = {
         week: query.week,
         targetAudience: query.targetAudience,
@@ -392,10 +403,10 @@ export class ResourceController {
       ids: string[];
       status: 'approved' | 'rejected' | 'pending';
     },
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const updatedBy = req.user.openid;
+      const updatedBy = this.getUserId(req);
       await this.resourceService.batchUpdateStatus(batchData.ids, batchData.status, updatedBy);
       
       this.logger.log(`批量更新状态: ${batchData.ids.length} 条资源 -> ${batchData.status}`);
@@ -419,9 +430,9 @@ export class ResourceController {
    */
   @Post('cleanup')
   @UseGuards(JwtAuthGuard)
-  async cleanupResources(@Request() req) {
+  async cleanupResources(@Request() req: ExpressRequest) {
     try {
-      const operatedBy = req.user.openid;
+      const operatedBy = this.getUserId(req);
       const result = await this.resourceService.cleanupInvalidResources();
       
       this.logger.log(`资源清理完成 by ${operatedBy}: 删除 ${result.deleted} 条，停用 ${result.deactivated} 条`);

@@ -16,8 +16,8 @@ export class WeChatService {
   private readonly secret: string;
 
   constructor(private configService: ConfigService) {
-    this.appid = this.configService.get<string>('WECHAT_APPID');
-    this.secret = this.configService.get<string>('WECHAT_SECRET');
+    this.appid = this.configService.get<string>('WECHAT_APPID') || '';
+    this.secret = this.configService.get<string>('WECHAT_SECRET') || '';
 
     if (!this.appid || !this.secret) {
       this.logger.warn('微信配置未完整设置，请检查环境变量');
@@ -54,7 +54,7 @@ export class WeChatService {
           40029: '无效的 code',
           45011: '访问频率过高，请稍后再试',
           40163: 'code 已被使用',
-          -1: '系统繁忙，请稍后再试',
+          [-1]: '系统繁忙，请稍后再试',
         };
 
         const message =
@@ -77,7 +77,7 @@ export class WeChatService {
         openid: data.openid,
         unionid: data.unionid,
       };
-    } catch (error) {
+    } catch (error: any) {
       // 处理网络错误
       if (error instanceof UnauthorizedException) {
         throw error;

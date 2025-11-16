@@ -67,7 +67,7 @@ export class AuthService {
       }
 
       // 3. 生成 JWT token
-      const token = await this.generateToken(user.openid, user._id.toString());
+      const token = await this.generateToken(user.openid, (user as any)._id.toString());
 
       this.logger.log(`登录成功: openid=${wechatUser.openid.substring(0, 6)}***`);
 
@@ -114,7 +114,7 @@ export class AuthService {
 
       return {
         openid: user.openid,
-        userId: user._id,
+        userId: (user as any)._id,
       };
     } catch (error) {
       this.logger.error(`Token 验证失败: ${error.message}`);

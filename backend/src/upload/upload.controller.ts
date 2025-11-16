@@ -15,6 +15,8 @@ import {
   ValidationPipe,
   UsePipes,
 } from '@nestjs/common';
+import { Request as ExpressRequest } from 'express';
+import '../common/interfaces/auth.interface'; // 导入认证接口扩展
 import { FileInterceptor } from '@nestjs/platform-express';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UploadService } from './upload.service';
@@ -26,6 +28,14 @@ export class UploadController {
 
   constructor(private readonly uploadService: UploadService) {}
 
+  // 辅助方法：获取用户ID
+  private getUserId(req: ExpressRequest): string {
+    if (!req.user) {
+      throw new BadRequestException('用户认证信息缺失');
+    }
+    return this.getUserId(req);
+  }
+
   /**
    * 生成预签名上传URL（推荐方式）
    * POST /api/upload/presigned
@@ -35,10 +45,10 @@ export class UploadController {
   @UsePipes(new ValidationPipe())
   async generatePresignedUrl(
     @Body() uploadDto: UploadResourceDto,
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const userId = req.user.openid;
+      const userId = this.getUserId(req);
       
       const result = await this.uploadService.generatePresignedUploadUrl(
         uploadDto.originalFileName,
@@ -98,14 +108,14 @@ export class UploadController {
   }))
   async uploadFile(
     @UploadedFile() file: Express.Multer.File,
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
       if (!file) {
         throw new BadRequestException('未选择文件');
       }
 
-      const userId = req.user.openid;
+      const userId = this.getUserId(req);
       
       const result = await this.uploadService.uploadFile(
         file.buffer,
@@ -165,9 +175,9 @@ export class UploadController {
    */
   @Delete(':key(*)')
   @UseGuards(JwtAuthGuard)
-  async deleteFile(@Param('key') key: string, @Request() req) {
+  async deleteFile(@Param('key') key: string, @Request() req: ExpressRequest) {
     try {
-      const operatedBy = req.user.openid;
+      const operatedBy = this.getUserId(req);
       await this.uploadService.deleteFile(key);
 
       this.logger.log(`文件删除成功: ${key} by ${operatedBy}`);
@@ -191,10 +201,10 @@ export class UploadController {
   @UsePipes(new ValidationPipe())
   async deleteFiles(
     @Body() deleteDto: { keys: string[] },
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const operatedBy = req.user.openid;
+      const operatedBy = this.getUserId(req);
       const result = await this.uploadService.deleteFiles(deleteDto.keys);
 
       this.logger.log(`批量删除文件完成 by ${operatedBy}: 成功 ${result.success.length}, 失败 ${result.failed.length}`);
@@ -230,10 +240,10 @@ export class UploadController {
       sourceKey: string;
       targetFormats?: ('mp3' | 'aac' | 'wav')[];
     },
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const operatedBy = req.user.openid;
+      const operatedBy = this.getUserId(req);
       
       const result = await this.uploadService.triggerAudioTranscode(
         transcodeDto.sourceKey,
@@ -293,10 +303,10 @@ export class UploadController {
   @UsePipes(new ValidationPipe())
   async refreshCdnCache(
     @Body() refreshDto: { urls: string[] },
-    @Request() req
+    @Request() req: ExpressRequest
   ) {
     try {
-      const operatedBy = req.user.openid;
+      const operatedBy = this.getUserId(req);
       
       const result = await this.uploadService.refreshCdnCache(refreshDto.urls);
 

@@ -1,0 +1,429 @@
+### 胎教小程序 - 每日计划生成 API 测试
+### Created: 2025-11-15
+
+@baseUrl = http://localhost:3000/api
+@testToken = eyJhbGci...  # 替换为实际的JWT Token
+
+### ========================================
+### 1. 智能生成每日计划
+### ========================================
+
+### 生成今日计划
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-16",
+  "pregnancyWeek": 24,
+  "targetAudience": "mom",
+  "language": "zh",
+  "userPreferences": ["classical", "relaxing", "educational"],
+  "algorithm": "smart_v1",
+  "customParams": {
+    "focusAreas": ["music", "story"],
+    "sessionCount": 5,
+    "totalDuration": 3600,
+    "difficultyPreference": 3,
+    "varietyLevel": 4
+  }
+}
+
+### 生成特定孕周计划
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-17",
+  "pregnancyWeek": 28,
+  "targetAudience": "both",
+  "language": "bilingual",
+  "userPreferences": ["nature", "intelligence", "calm"],
+  "algorithm": "smart_v1"
+}
+
+### ========================================
+### 2. 获取计划列表
+### ========================================
+
+### 获取我的所有计划
+GET {{baseUrl}}/plans?page=1&limit=10&sortBy=planDate&sortOrder=desc
+Authorization: Bearer {{testToken}}
+
+### 按孕周过滤
+GET {{baseUrl}}/plans?pregnancyWeek=24&page=1&limit=5
+Authorization: Bearer {{testToken}}
+
+### 按完成状态过滤
+GET {{baseUrl}}/plans?isCompleted=false&isActive=true
+Authorization: Bearer {{testToken}}
+
+### 按日期范围查询
+GET {{baseUrl}}/plans?startDate=2025-11-01&endDate=2025-11-30&sortBy=completionRate&sortOrder=desc
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 3. 获取指定日期计划
+### ========================================
+
+### 获取今日计划
+GET {{baseUrl}}/plans/by-date/2025-11-15
+Authorization: Bearer {{testToken}}
+
+### 获取明天计划
+GET {{baseUrl}}/plans/by-date/2025-11-16
+Authorization: Bearer {{testToken}}
+
+### 获取不存在日期的计划
+GET {{baseUrl}}/plans/by-date/2025-12-25
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 4. 获取单个计划详情
+### ========================================
+
+GET {{baseUrl}}/plans/60a8f9c2d1234567890abcde
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 5. 更新计划
+### ========================================
+
+PUT {{baseUrl}}/plans/60a8f9c2d1234567890abcde
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "targetAudience": "both",
+  "userPreferences": ["classical", "relaxing", "educational", "nature"],
+  "notes": "用户手动调整偏好",
+  "dailySchedule": {
+    "morning": {
+      "timeSlot": "08:00-12:00",
+      "resourceIds": ["res1", "res2", "res3"],
+      "totalDuration": 1800,
+      "theme": "learning"
+    },
+    "evening": {
+      "timeSlot": "18:00-21:00",
+      "resourceIds": ["res4", "res5"],
+      "totalDuration": 1200,
+      "theme": "bonding"
+    }
+  }
+}
+
+### ========================================
+### 6. 完成计划/更新执行状态
+### ========================================
+
+### 部分完成
+POST {{baseUrl}}/plans/60a8f9c2d1234567890abcde/complete
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "completedSessions": 3,
+  "completedDuration": 2100,
+  "feedback": {
+    "rating": 4,
+    "comment": "宝宝很喜欢古典音乐，胎动很积极",
+    "likedResources": ["resource1", "resource3"],
+    "dislikedResources": ["resource2"]
+  }
+}
+
+### 完全完成
+POST {{baseUrl}}/plans/60a8f9c2d1234567890abcde/complete
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "completedSessions": 5,
+  "completedDuration": 3600,
+  "feedback": {
+    "rating": 5,
+    "comment": "今天的计划安排很好，时间分配合理",
+    "likedResources": ["resource1", "resource3", "resource4", "resource5"]
+  }
+}
+
+### ========================================
+### 7. 重新生成计划
+### ========================================
+
+POST {{baseUrl}}/plans/60a8f9c2d1234567890abcde/regenerate
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 8. 获取今日推荐
+### ========================================
+
+### 获取今日计划推荐
+GET {{baseUrl}}/plans/today/recommendation
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 9. 本周计划概览
+### ========================================
+
+### 获取本周概览（当前周）
+GET {{baseUrl}}/plans/week/overview
+Authorization: Bearer {{testToken}}
+
+### 获取指定周概览
+GET {{baseUrl}}/plans/week/overview?startDate=2025-11-11
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 10. 批量生成一周计划
+### ========================================
+
+POST {{baseUrl}}/plans/week/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "startDate": "2025-11-18",
+  "pregnancyWeek": 25,
+  "targetAudience": "mom",
+  "language": "zh",
+  "userPreferences": ["classical", "nature", "relaxing"]
+}
+
+### ========================================
+### 11. 获取用户统计
+### ========================================
+
+### 获取月度统计
+GET {{baseUrl}}/plans/stats/user?period=month
+Authorization: Bearer {{testToken}}
+
+### 获取周度统计
+GET {{baseUrl}}/plans/stats/user?period=week
+Authorization: Bearer {{testToken}}
+
+### 获取季度统计
+GET {{baseUrl}}/plans/stats/user?period=quarter
+Authorization: Bearer {{testToken}}
+
+### 获取年度统计
+GET {{baseUrl}}/plans/stats/user?period=year
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 12. 删除计划
+### ========================================
+
+DELETE {{baseUrl}}/plans/60a8f9c2d1234567890abcde
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### CURL 命令示例
+### ========================================
+
+# 1. 生成今日计划
+curl -X POST "http://localhost:3000/api/plans/generate" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "planDate": "2025-11-16",
+    "pregnancyWeek": 24,
+    "targetAudience": "mom",
+    "language": "zh",
+    "userPreferences": ["classical", "relaxing"]
+  }'
+
+# 2. 获取今日推荐
+curl -X GET "http://localhost:3000/api/plans/today/recommendation" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# 3. 获取指定日期计划
+curl -X GET "http://localhost:3000/api/plans/by-date/2025-11-15" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# 4. 完成计划
+curl -X POST "http://localhost:3000/api/plans/PLAN_ID/complete" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "completedSessions": 4,
+    "completedDuration": 2800,
+    "feedback": {
+      "rating": 4,
+      "comment": "宝宝很活跃"
+    }
+  }'
+
+# 5. 获取本周概览
+curl -X GET "http://localhost:3000/api/plans/week/overview" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# 6. 获取用户统计
+curl -X GET "http://localhost:3000/api/plans/stats/user?period=month" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# 7. 批量生成一周计划
+curl -X POST "http://localhost:3000/api/plans/week/generate" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "startDate": "2025-11-18",
+    "pregnancyWeek": 25,
+    "targetAudience": "mom",
+    "language": "zh"
+  }'
+
+### ========================================
+### 完整工作流示例
+### ========================================
+
+# 步骤1: 生成今日计划
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-15",
+  "pregnancyWeek": 24,
+  "targetAudience": "mom", 
+  "language": "zh",
+  "userPreferences": ["classical", "relaxing", "educational"]
+}
+
+# 步骤2: 查看今日推荐
+GET {{baseUrl}}/plans/today/recommendation
+Authorization: Bearer {{testToken}}
+
+# 步骤3: 获取计划详情
+GET {{baseUrl}}/plans/PLAN_ID_FROM_STEP_1
+Authorization: Bearer {{testToken}}
+
+# 步骤4: 执行胎教活动...
+
+# 步骤5: 完成计划并提供反馈
+POST {{baseUrl}}/plans/PLAN_ID_FROM_STEP_1/complete
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "completedSessions": 4,
+  "completedDuration": 2700,
+  "feedback": {
+    "rating": 5,
+    "comment": "今天的音乐很棒，宝宝胎动很频繁",
+    "likedResources": ["resource_id_1", "resource_id_2"]
+  }
+}
+
+# 步骤6: 查看本周进度
+GET {{baseUrl}}/plans/week/overview
+Authorization: Bearer {{testToken}}
+
+# 步骤7: 查看个人统计
+GET {{baseUrl}}/plans/stats/user?period=month
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 算法测试场景
+### ========================================
+
+### 测试不同孕周的计划差异
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-20",
+  "pregnancyWeek": 16,
+  "targetAudience": "mom",
+  "language": "zh",
+  "userPreferences": ["classical"]
+}
+
+###
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-21", 
+  "pregnancyWeek": 32,
+  "targetAudience": "mom",
+  "language": "zh",
+  "userPreferences": ["classical"]
+}
+
+### 测试不同目标受众的差异
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-22",
+  "pregnancyWeek": 24,
+  "targetAudience": "dad",
+  "language": "zh",
+  "userPreferences": ["story", "interaction"]
+}
+
+### 测试双语环境
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-23",
+  "pregnancyWeek": 26,
+  "targetAudience": "both",
+  "language": "bilingual",
+  "userPreferences": ["english", "music", "story"]
+}
+
+### ========================================
+### 错误场景测试
+### ========================================
+
+### 测试重复日期生成
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-15",
+  "pregnancyWeek": 24,
+  "targetAudience": "mom",
+  "language": "zh"
+}
+
+### 测试无效孕周
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "2025-11-25",
+  "pregnancyWeek": 50,
+  "targetAudience": "mom",
+  "language": "zh"
+}
+
+### 测试无效日期格式
+POST {{baseUrl}}/plans/generate
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "planDate": "invalid-date",
+  "pregnancyWeek": 24,
+  "targetAudience": "mom",
+  "language": "zh"
+}
+
+### 测试未授权访问
+GET {{baseUrl}}/plans/today/recommendation
+
+### 测试访问他人计划
+GET {{baseUrl}}/plans/OTHER_USER_PLAN_ID
+Authorization: Bearer {{testToken}}

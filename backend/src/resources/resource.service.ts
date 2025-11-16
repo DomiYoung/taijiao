@@ -1,16 +1,23 @@
-import { Injectable, Logger, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, BadRequestException, ConflictException, Optional } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, FilterQuery } from 'mongoose';
 import { Resource, ResourceDocument } from './schemas/resource.schema';
 import { CreateResourceDto, UpdateResourceDto, QueryResourcesDto, ApproveResourceDto, UploadResourceDto } from './dto/resource.dto';
+import { MockDataService } from '../mock/mock-data.service';
 
 @Injectable()
 export class ResourceService {
   private readonly logger = new Logger(ResourceService.name);
 
   constructor(
-    @InjectModel(Resource.name) private resourceModel: Model<ResourceDocument>,
-  ) {}
+    @Optional() @InjectModel(Resource.name) private resourceModel: Model<ResourceDocument>,
+    private readonly mockDataService: MockDataService,
+  ) {
+    // 检查数据库连接状态
+    if (!this.resourceModel) {
+      this.logger.log('ResourceService: 使用Mock数据模式（数据库不可用）');
+    }
+  }
 
   /**
    * 创建资源
@@ -125,8 +132,10 @@ export class ResourceService {
           sortOptions.createdAt = sortOrder === 'desc' ? -1 : 1;
       }
 
-      // 分页计算
-      const skip = (page - 1) * limit;
+      // 分页计算 - 提供默认值
+      const pageNum = page || 1;
+      const limitNum = limit || 10;
+      const skip = (pageNum - 1) * limitNum;
 
       // 执行查询
       const [resources, total] = await Promise.all([
@@ -134,19 +143,19 @@ export class ResourceService {
           .find(filter)
           .sort(sortOptions)
           .skip(skip)
-          .limit(limit)
+          .limit(limitNum)
           .exec(),
         this.resourceModel.countDocuments(filter).exec(),
       ]);
 
-      const totalPages = Math.ceil(total / limit);
+      const totalPages = Math.ceil(total / limitNum);
 
       this.logger.log(`查询资源: ${resources.length}/${total} 条记录`);
 
       return {
         resources,
         total,
-        page,
+        page: pageNum,
         totalPages,
       };
     } catch (error) {
@@ -160,6 +169,16 @@ export class ResourceService {
    */
   async findOne(id: string): Promise<ResourceDocument> {
     try {
+      if (!this.resourceModel) {
+        // Mock数据模式 - 在MockDataService中查找资源
+        const mockResources = await this.mockDataService.findAllResources();
+        const resource = mockResources.find(r => r._id === id);
+        if (!resource) {
+          throw new NotFoundException(`资源不存在: ${id}`);
+        }
+        return resource as any;
+      }
+      
       const resource = await this.resourceModel.findById(id).exec();
       if (!resource) {
         throw new NotFoundException(`资源不存在: ${id}`);
@@ -567,8 +586,8 @@ export class ResourceService {
           // 更新完成率
           const resource = await this.resourceModel.findById(resourceId).exec();
           if (resource) {
-            const completionRate = (resource.analytics.completedCount || 0) / 
-                                 Math.max(resource.analytics.playCount || 1, 1) * 100;
+            const completionRate = (resource.analytics?.completedCount || 0) / 
+                                 Math.max(resource.analytics?.playCount || 1, 1) * 100;
             updateQuery['analytics.completionRate'] = Math.round(completionRate);
           }
           break;
@@ -605,12 +624,12 @@ export class ResourceService {
       }
 
       // 计算额外统计指标
-      const totalInteractions = (resource.analytics.playCount || 0) + 
-                               (resource.analytics.likeCount || 0) + 
-                               (resource.analytics.skipCount || 0);
+      const totalInteractions = (resource.analytics?.playCount || 0) + 
+                               (resource.analytics?.likeCount || 0) + 
+                               (resource.analytics?.skipCount || 0);
 
       const engagementRate = totalInteractions > 0 ? 
-        ((resource.analytics.likeCount || 0) / totalInteractions * 100) : 0;
+        ((resource.analytics?.likeCount || 0) / totalInteractions * 100) : 0;
 
       const stats = {
         basicStats: resource.analytics,
@@ -618,7 +637,7 @@ export class ResourceService {
           totalInteractions,
           engagementRate: Math.round(engagementRate * 100) / 100,
           skipRate: totalInteractions > 0 ? 
-            Math.round(((resource.analytics.skipCount || 0) / totalInteractions * 100) * 100) / 100 : 0,
+            Math.round(((resource.analytics?.skipCount || 0) / totalInteractions * 100) * 100) / 100 : 0,
           averageSessionDuration: null, // TODO: 需要用户行为数据
         },
         resourceInfo: {

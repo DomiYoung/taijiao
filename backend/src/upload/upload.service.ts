@@ -1,6 +1,6 @@
 import { Injectable, Logger, BadRequestException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import * as COS from 'cos-nodejs-sdk-v5';
+import COS from 'cos-nodejs-sdk-v5';
 import * as path from 'path';
 import * as crypto from 'crypto';
 
@@ -23,9 +23,9 @@ export class UploadService {
       SliceSize: 1024 * 1024 * 64, // 64MB启用分块上传
     });
 
-    this.bucketName = this.configService.get<string>('COS_BUCKET_NAME');
+    this.bucketName = this.configService.get<string>('COS_BUCKET_NAME') || 'default-bucket';
     this.region = this.configService.get<string>('COS_REGION', 'ap-beijing');
-    this.cdnDomain = this.configService.get<string>('CDN_DOMAIN');
+    this.cdnDomain = this.configService.get<string>('CDN_DOMAIN') || '';
   }
 
   /**
@@ -128,11 +128,11 @@ export class UploadService {
         ContentType: fileType,
         ContentLength: fileBuffer.length,
         CacheControl: 'max-age=31536000', // 1年缓存
-        Metadata: {
-          'original-name': encodeURIComponent(fileName),
-          'upload-time': timestamp.toString(),
-          'user-id': userId,
-        },
+        // metadata: {
+        //   'original-name': encodeURIComponent(fileName),
+        //   'upload-time': timestamp.toString(),
+        //   'user-id': userId,
+        // },
       });
 
       const cdnUrl = this.cdnDomain 
@@ -218,9 +218,9 @@ export class UploadService {
       });
 
       return {
-        size: parseInt(result.headers['content-length'] || '0'),
-        contentType: result.headers['content-type'] || '',
-        lastModified: new Date(result.headers['last-modified'] || ''),
+        size: parseInt(result.headers?.['content-length'] || '0'),
+        contentType: result.headers?.['content-type'] || '',
+        lastModified: new Date(result.headers?.['last-modified'] || ''),
         metadata: result.headers,
       };
 

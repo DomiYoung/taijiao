@@ -110,6 +110,10 @@ export class Resource {
 
   @Prop()
   transcodeJobId?: string; // 转码任务ID
+
+  // Mongoose 自动添加的时间戳字段
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export const ResourceSchema = SchemaFactory.createForClass(Resource);

@@ -1,0 +1,427 @@
+### 胎教小程序 - 智能推荐系统 API 测试
+### Created: 2025-11-15
+### Task 9: 智能推荐算法优化 - 测试用例
+
+@baseUrl = http://localhost:3000/api
+@testToken = eyJhbGci...  # 替换为实际的JWT Token
+
+### ========================================
+### 1. 基础推荐API测试
+### ========================================
+
+### 获取混合推荐（默认算法）
+GET {{baseUrl}}/recommendations
+Authorization: Bearer {{testToken}}
+
+### 获取协同过滤推荐
+GET {{baseUrl}}/recommendations?algorithm=collaborative&limit=15
+Authorization: Bearer {{testToken}}
+
+### 获取基于内容的推荐
+GET {{baseUrl}}/recommendations?algorithm=content&limit=12
+Authorization: Bearer {{testToken}}
+
+### 获取热门推荐
+GET {{baseUrl}}/recommendations?algorithm=trending&limit=8
+Authorization: Bearer {{testToken}}
+
+### 包含解释的混合推荐
+GET {{baseUrl}}/recommendations?algorithm=hybrid&limit=10&includeExplanation=true
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 2. 时段推荐测试
+### ========================================
+
+### 早晨推荐
+GET {{baseUrl}}/recommendations/time-slot/morning?limit=5
+Authorization: Bearer {{testToken}}
+
+### 下午推荐
+GET {{baseUrl}}/recommendations/time-slot/afternoon?limit=5
+Authorization: Bearer {{testToken}}
+
+### 晚上推荐
+GET {{baseUrl}}/recommendations/time-slot/evening?limit=5
+Authorization: Bearer {{testToken}}
+
+### 睡前推荐
+GET {{baseUrl}}/recommendations/time-slot/bedtime?limit=3
+Authorization: Bearer {{testToken}}
+
+### 清晨推荐
+GET {{baseUrl}}/recommendations/time-slot/earlyMorning?limit=3
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 3. 热门推荐测试
+### ========================================
+
+### 获取当前热门内容
+GET {{baseUrl}}/recommendations/trending?limit=15
+Authorization: Bearer {{testToken}}
+
+### 获取热门音乐
+GET {{baseUrl}}/recommendations/trending?limit=10
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 4. 用户行为记录测试
+### ========================================
+
+### 记录播放行为
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012345",
+  "action": "play",
+  "duration": 1800,
+  "context": {
+    "pregnancyWeek": 24,
+    "timeSlot": "morning",
+    "targetAudience": "mom"
+  }
+}
+
+### 记录点赞行为
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012346",
+  "action": "like",
+  "rating": 5,
+  "context": {
+    "pregnancyWeek": 24,
+    "timeSlot": "evening",
+    "targetAudience": "mom"
+  }
+}
+
+### 记录跳过行为
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012347",
+  "action": "skip",
+  "duration": 300,
+  "context": {
+    "pregnancyWeek": 24,
+    "timeSlot": "afternoon",
+    "targetAudience": "both"
+  }
+}
+
+### 记录完成行为
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012348",
+  "action": "complete",
+  "rating": 4,
+  "duration": 2100,
+  "context": {
+    "pregnancyWeek": 24,
+    "timeSlot": "bedtime",
+    "targetAudience": "mom"
+  }
+}
+
+### 记录分享行为
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012349",
+  "action": "share",
+  "rating": 5,
+  "context": {
+    "pregnancyWeek": 24,
+    "timeSlot": "evening",
+    "targetAudience": "both"
+  }
+}
+
+### ========================================
+### 5. 推荐解释测试
+### ========================================
+
+### 获取单个资源推荐解释
+GET {{baseUrl}}/recommendations/674123456789abcdef012345/explanation
+Authorization: Bearer {{testToken}}
+
+### 获取另一个资源的推荐解释
+GET {{baseUrl}}/recommendations/674123456789abcdef012346/explanation
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 6. 相似用户和系统指标
+### ========================================
+
+### 获取相似用户（开发中功能）
+GET {{baseUrl}}/recommendations/similar-users?limit=10
+Authorization: Bearer {{testToken}}
+
+### 获取推荐系统性能指标
+GET {{baseUrl}}/recommendations/metrics
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 7. 批量推荐测试
+### ========================================
+
+### 批量获取多时段推荐
+POST {{baseUrl}}/recommendations/batch
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "timeSlots": ["morning", "afternoon", "evening", "bedtime"],
+  "limit": 3,
+  "algorithm": "hybrid"
+}
+
+### 批量获取所有时段推荐
+POST {{baseUrl}}/recommendations/batch
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "timeSlots": ["earlyMorning", "morning", "afternoon", "evening", "bedtime"],
+  "limit": 5
+}
+
+### ========================================
+### 8. A/B测试功能
+### ========================================
+
+### A/B测试 - 变体A（混合推荐）
+GET {{baseUrl}}/recommendations/ab-test?variant=A&limit=10
+Authorization: Bearer {{testToken}}
+
+### A/B测试 - 变体B（协同过滤为主）
+GET {{baseUrl}}/recommendations/ab-test?variant=B&limit=10
+Authorization: Bearer {{testToken}}
+
+### A/B测试 - 更多结果对比
+GET {{baseUrl}}/recommendations/ab-test?variant=A&limit=15
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 9. 冷启动推荐（新用户）
+### ========================================
+
+### 新用户推荐（16周）
+GET {{baseUrl}}/recommendations/cold-start?pregnancyWeek=16&targetAudience=mom&limit=10
+Authorization: Bearer {{testToken}}
+
+### 新用户推荐（28周）
+GET {{baseUrl}}/recommendations/cold-start?pregnancyWeek=28&targetAudience=dad&limit=8
+Authorization: Bearer {{testToken}}
+
+### 新用户推荐（36周双方）
+GET {{baseUrl}}/recommendations/cold-start?pregnancyWeek=36&targetAudience=both&limit=12
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 10. 算法性能对比测试
+### ========================================
+
+### 测试协同过滤性能
+GET {{baseUrl}}/recommendations?algorithm=collaborative&limit=20
+Authorization: Bearer {{testToken}}
+
+### 测试内容推荐性能
+GET {{baseUrl}}/recommendations?algorithm=content&limit=20
+Authorization: Bearer {{testToken}}
+
+### 测试混合算法性能
+GET {{baseUrl}}/recommendations?algorithm=hybrid&limit=20
+Authorization: Bearer {{testToken}}
+
+### 测试热门推荐性能
+GET {{baseUrl}}/recommendations?algorithm=trending&limit=20
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### CURL 命令示例
+### ========================================
+
+# 1. 获取个性化推荐
+curl -X GET "http://localhost:3000/api/recommendations?algorithm=hybrid&limit=10" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# 2. 记录用户行为
+curl -X POST "http://localhost:3000/api/recommendations/behavior" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resourceId": "674123456789abcdef012345",
+    "action": "play",
+    "duration": 1800,
+    "context": {
+      "pregnancyWeek": 24,
+      "timeSlot": "morning",
+      "targetAudience": "mom"
+    }
+  }'
+
+# 3. 获取时段推荐
+curl -X GET "http://localhost:3000/api/recommendations/time-slot/evening?limit=5" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# 4. 批量获取推荐
+curl -X POST "http://localhost:3000/api/recommendations/batch" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "timeSlots": ["morning", "evening"],
+    "limit": 5
+  }'
+
+# 5. A/B测试
+curl -X GET "http://localhost:3000/api/recommendations/ab-test?variant=A&limit=10" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# 6. 获取推荐系统指标
+curl -X GET "http://localhost:3000/api/recommendations/metrics" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+### ========================================
+### 完整用户行为序列测试
+### ========================================
+
+# 步骤1: 新用户获取冷启动推荐
+GET {{baseUrl}}/recommendations/cold-start?pregnancyWeek=20&targetAudience=mom&limit=8
+Authorization: Bearer {{testToken}}
+
+# 步骤2: 记录播放行为
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012345",
+  "action": "play",
+  "duration": 1200,
+  "context": {
+    "pregnancyWeek": 20,
+    "timeSlot": "morning",
+    "targetAudience": "mom"
+  }
+}
+
+# 步骤3: 记录点赞
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012345",
+  "action": "like",
+  "rating": 5
+}
+
+# 步骤4: 获取基于行为的新推荐
+GET {{baseUrl}}/recommendations?algorithm=hybrid&limit=10
+Authorization: Bearer {{testToken}}
+
+# 步骤5: 获取推荐解释
+GET {{baseUrl}}/recommendations/674123456789abcdef012345/explanation
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 边界测试和错误场景
+### ========================================
+
+### 测试无效算法类型
+GET {{baseUrl}}/recommendations?algorithm=invalid&limit=10
+Authorization: Bearer {{testToken}}
+
+### 测试超大limit值
+GET {{baseUrl}}/recommendations?limit=1000
+Authorization: Bearer {{testToken}}
+
+### 测试无效timeSlot
+GET {{baseUrl}}/recommendations/time-slot/invalid?limit=5
+Authorization: Bearer {{testToken}}
+
+### 测试无效用户行为
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "invalid_id",
+  "action": "invalid_action"
+}
+
+### 测试无token访问
+GET {{baseUrl}}/recommendations
+
+### 测试无效resourceId解释
+GET {{baseUrl}}/recommendations/invalid_resource_id/explanation
+Authorization: Bearer {{testToken}}
+
+### ========================================
+### 性能压力测试
+### ========================================
+
+### 并发推荐请求测试（需要工具支持）
+# 注意：以下需要使用ab或wrk等压力测试工具
+
+# ab -n 100 -c 10 -H "Authorization: Bearer YOUR_TOKEN" \
+#   http://localhost:3000/api/recommendations?algorithm=hybrid&limit=10
+
+# wrk -t12 -c400 -d30s \
+#   -H "Authorization: Bearer YOUR_TOKEN" \
+#   http://localhost:3000/api/recommendations
+
+### ========================================
+### 算法准确度测试数据收集
+### ========================================
+
+### 收集用户反馈数据1
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012350",
+  "action": "complete",
+  "rating": 5,
+  "duration": 1800,
+  "context": {
+    "pregnancyWeek": 25,
+    "timeSlot": "afternoon",
+    "targetAudience": "mom"
+  }
+}
+
+### 收集用户反馈数据2
+POST {{baseUrl}}/recommendations/behavior
+Authorization: Bearer {{testToken}}
+Content-Type: application/json
+
+{
+  "resourceId": "674123456789abcdef012351",
+  "action": "skip",
+  "duration": 200,
+  "context": {
+    "pregnancyWeek": 25,
+    "timeSlot": "morning",
+    "targetAudience": "mom"
+  }
+}
+
+### 检查推荐质量改善
+GET {{baseUrl}}/recommendations?algorithm=hybrid&limit=15&includeExplanation=true
+Authorization: Bearer {{testToken}}
